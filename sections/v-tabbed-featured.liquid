@@ -1,0 +1,200 @@
+<style>
+  .v-tabbed-section {
+    padding: 4rem 0;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(7, 47, 35, 0.05);
+  }
+  .v-tabbed-wrapper {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  .v-tabbed-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .v-tab-buttons {
+    display: inline-flex;
+    gap: 1rem;
+    background: #f6fbf6;
+    padding: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(7, 47, 35, 0.08);
+  }
+  .v-tab-btn {
+    background: transparent;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: rgba(7, 47, 35, 0.6);
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .v-tab-btn.active {
+    background: #072f23;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(7, 47, 35, 0.15);
+  }
+  .v-tab-btn:hover:not(.active) {
+    color: #072f23;
+  }
+  
+  .v-tab-content {
+    display: none;
+    animation: fadeInTab 0.4s ease forwards;
+  }
+  .v-tab-content.active {
+    display: block;
+  }
+  @keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .v-tab-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media screen and (max-width: 1023px) {
+    .v-tabbed-section {
+      padding: 2.5rem 0;
+      overflow: visible;
+    }
+    .v-tabbed-wrapper {
+      padding: 0 0.75rem;
+    }
+    .v-tabbed-header {
+      margin-bottom: 1rem;
+      padding: 0;
+    }
+    .v-tab-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.5rem !important;
+      overflow: visible !important;
+      padding: 0 !important;
+    }
+    .v-tab-grid .grid__item {
+      flex: none !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .v-tab-buttons {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0.35rem;
+      gap: 0.5rem;
+    }
+    .v-tab-btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.82rem;
+    }
+  }
+</style>
+
+<div class="v-tabbed-section" data-section-id="{{ section.id }}" data-section-type="tabbed-featured">
+  <div class="v-tabbed-wrapper">
+    <div class="v-tabbed-header">
+      <div class="v-tab-buttons" role="tablist">
+        {%- for block in section.blocks -%}
+          <button class="v-tab-btn {% if forloop.first %}active{% endif %}" role="tab" data-tab-target="tab-{{ section.id }}-{{ forloop.index }}">
+            {{ block.settings.title }}
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+    
+    <div class="v-tab-contents">
+      {%- for block in section.blocks -%}
+        <div class="v-tab-content {% if forloop.first %}active{% endif %}" id="tab-{{ section.id }}-{{ forloop.index }}" role="tabpanel">
+          <div class="v-tab-grid">
+            {%- assign collection = collections[block.settings.collection] -%}
+            {%- assign limit = 4 -%}
+            
+            {%- if collection != blank and collection.products_count > 0 -%}
+              {%- for product in collection.products limit: limit -%}
+                {%- render 'product-grid-item', product: product, grid_item_width: '' -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for i in (1..limit) -%}
+                {%- render 'product-grid-item', emptyState: true, grid_item_width: '' -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const section = document.querySelector('[data-section-id="{{ section.id }}"]');
+    if (!section) return;
+    
+    const tabBtns = section.querySelectorAll('.v-tab-btn');
+    const tabContents = section.querySelectorAll('.v-tab-content');
+    
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        
+        // Add active class to clicked tab
+        btn.classList.add('active');
+        const targetId = btn.getAttribute('data-tab-target');
+        const targetContent = section.querySelector('#' + targetId);
+        if(targetContent) {
+          targetContent.classList.add('active');
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Tabbed Featured",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tab Title",
+          "default": "Best Sellers"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabbed Featured",
+      "blocks": [
+        { "type": "tab", "settings": { "title": "Best Sellers" } },
+        { "type": "tab", "settings": { "title": "New Arrivals" } },
+        { "type": "tab", "settings": { "title": "Top Rated" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

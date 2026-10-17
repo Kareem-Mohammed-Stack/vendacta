@@ -1,0 +1,184 @@
+{%- comment -%}
+  Vendacta FBT-style cart upsell card body.
+  Accepts:
+    - product_offer (required)
+    - product_trigger (optional, for pair layout)
+    - title
+    - btn_title
+    - button_style
+    - form_attr (e.g. data-specific-id / data-general-id)
+    - button_id
+    - replace_item ("replace" | "add")
+{%- endcomment -%}
+
+{%- liquid
+  assign offer = product_offer
+  assign trigger = product_trigger
+  assign selected = offer.selected_or_first_available_variant
+  assign offer_price = selected.price
+  assign pair_price = offer_price
+  if trigger != blank
+    assign trigger_price = trigger.selected_or_first_available_variant.price
+    assign pair_price = trigger_price | plus: offer_price
+  endif
+  assign show_pills = false
+  unless offer.has_only_default_variant
+    assign show_pills = true
+  endunless
+-%}
+
+<form autocomplete="off"
+      action="/cart/add"
+      method="post"
+      {{ form_attr }}
+      class="cu-form v-cu-form"
+      enctype="multipart/form-data">
+
+  <div class="v-cu-panel">
+    {%- if title != blank -%}
+      <p class="v-cu-heading">{{ title }}</p>
+    {%- endif -%}
+
+    <div class="v-cu-media">
+      {%- if trigger != blank -%}
+        <a href="{{ trigger.url }}" class="v-cu-thumb image-link" aria-label="{{ trigger.title | escape }}">
+          {%- if trigger.featured_media != blank -%}
+            <img class="cu-variant-img v-cu-thumb-img"
+                 src="{{ trigger.featured_media | img_url: '160x160', crop: 'center' }}"
+                 alt="{{ trigger.title | escape }}"
+                 width="80"
+                 height="80"
+                 loading="lazy">
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg v-cu-thumb-img' }}
+          {%- endif -%}
+        </a>
+        <span class="v-cu-plus" aria-hidden="true">+</span>
+      {%- endif -%}
+
+      <a href="{{ offer.url }}" class="v-cu-thumb image-link cu-image-wrapper" aria-label="{{ offer.title | escape }}">
+        {%- if offer.featured_media != blank -%}
+          <img class="cu-variant-img v-cu-thumb-img"
+               src="{{ offer.featured_media | img_url: '160x160', crop: 'center' }}"
+               alt="{{ offer.title | escape }}"
+               width="80"
+               height="80"
+               loading="lazy">
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg v-cu-thumb-img' }}
+        {%- endif -%}
+      </a>
+    </div>
+
+    <div class="v-cu-meta">
+      <h6 class="v-cu-title cu-product-name">
+        <a href="{{ offer.url }}">
+          {%- if trigger != blank -%}
+            {{ trigger.title }} + {{ offer.title }}
+          {%- else -%}
+            {{ offer.title }}
+          {%- endif -%}
+        </a>
+      </h6>
+
+      <p class="v-cu-price"
+         data-base-trigger-price="{% if trigger != blank %}{{ trigger_price }}{% else %}0{% endif %}"
+         data-money-format="{{ shop.money_format | escape }}">
+        <span class="v-cu-price-value money" data-offer-price="{{ offer_price }}">
+          {%- if trigger != blank -%}
+            {{ pair_price | money }}
+          {%- else -%}
+            {{ offer_price | money }}
+          {%- endif -%}
+        </span>
+      </p>
+    </div>
+
+    <div class="cu-product-select v-cu-select-wrap{% unless show_pills %} v-cu-select-wrap--hidden{% endunless %}">
+      <select class="cu-select select--small full v-cu-native-select"
+              name="id"
+              aria-label="{{ offer.title | escape }}">
+        {% for variant in offer.variants %}
+          {%- if variant.available -%}
+            <option {% if variant == selected %}selected="selected"{% endif %}
+                    value="{{ variant.id }}"
+                    {% if offer.has_only_default_variant %}
+                      data-variant-title="{{ offer.title | escape }}"
+                    {% else %}
+                      data-variant-title="{{ variant.title | escape }}"
+                    {% endif %}
+                    {% if variant.inventory_management == "shopify" %}
+                      {% if variant.inventory_quantity > 0 %}
+                        data-variant-quantity="{{ variant.inventory_quantity }}"
+                      {% else %}
+                        {% if variant.inventory_policy == "continue" %}
+                          data-variant-quantity="99999"
+                        {% endif %}
+                      {% endif %}
+                    {% else %}
+                      data-variant-quantity="99999"
+                    {% endif %}
+                    data-variant-price="{{ variant.price }}"
+                    {% if variant.image.src %}data-variant-img="{{ variant.image | img_url: '160x160', crop: 'center' }}"{% endif %}
+                    data-variant-url="{{ variant.url }}">
+              {% if offer.has_only_default_variant %}{{ offer.title }}{% else %}{{ variant.title | escape }}{% endif %} - {{ variant.price | money }}
+            </option>
+          {%- else -%}
+            <option disabled="disabled">
+              {{ variant.title | escape }} - {{ "products.product.sold_out" | t }}
+            </option>
+          {%- endif -%}
+        {% endfor %}
+      </select>
+
+      {%- if show_pills -%}
+        <div class="v-cu-pills" role="listbox" aria-label="Variants">
+          {% for variant in offer.variants %}
+            {%- if variant.available -%}
+              <button type="button"
+                      class="v-cu-pill{% if variant == selected %} is-active{% endif %}"
+                      role="option"
+                      aria-selected="{% if variant == selected %}true{% else %}false{% endif %}"
+                      data-variant-id="{{ variant.id }}">
+                {{ variant.title | escape }}
+              </button>
+            {%- endif -%}
+          {% endfor %}
+        </div>
+      {%- endif -%}
+
+      <div class="cu-quantity display-none">
+        <input type="number"
+               class="qty-input"
+               name="quantity"
+               id="Quantity-{{ offer.id }}-{{ button_id }}"
+               value="1"
+               min="1"
+               hidden="hidden">
+      </div>
+    </div>
+  </div>
+
+  <div class="cu-product-button v-cu-actions">
+    <button id="{{ button_id }}"
+            type="submit"
+            name="add"
+            class="{% if replace_item == 'replace' %}cu-replace-offer{% endif %} btn {{ button_style }} full cu-addtocart-btn v-cu-btn"
+            tabindex="0"
+            {% if replace_item == 'replace' %}data-href="{{ offer.url }}"{% endif %}>
+      <span class="btn__text">
+        {%- if btn_title != blank -%}
+          {{ btn_title }}
+        {%- else -%}
+          {%- if replace_item == 'replace' -%}
+            {{ "products.product.replace" | t }}
+          {%- elsif trigger != blank -%}
+            Add both to cart
+          {%- else -%}
+            {{ "products.product.add_to_cart" | t }}
+          {%- endif -%}
+        {%- endif -%}
+      </span>
+    </button>
+  </div>
+</form>

@@ -1,0 +1,335 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-template",
+      "settings": {
+        "show_product_vendor": false,
+        "show_product_type": false,
+        "show_product_sku": false,
+        "show_product_tags": false,
+        "show_sharing_icons": false,
+        "show_product_collections": false,
+        "product_title_large": false,
+        "product_title_position_mobile": "below",
+        "enable_image_zoom_on_icon_click": false,
+        "image_display_type": "image_zoom",
+        "enable_fading_effect": false,
+        "enable_video_looping": true,
+        "media_layout": "thumbnails",
+        "image_size": "medium",
+        "enable_arrows": true,
+        "thumbnails_position": "bottom_center",
+        "quantity_enabled": true,
+        "product_selector": "select",
+        "show_product_description": false,
+        "enable_split_description": false,
+        "description_full": true,
+        "dbtfy_product_description_position": "separate_section",
+        "description_style": "section-border",
+        "text_alignment": "text-center",
+        "text_alignment_mobile": "small--text-center"
+      }
+    },
+    "upsell-bundles": {
+      "type": "dbtfy-upsell-bundles",
+      "settings": {
+        "dbtfy_upsell_bundles_title": "Frequently bought together",
+        "dbtfy_upsell_bundles_subtitle": "",
+        "dbtfy_upsell_bundles_total": "Total price:",
+        "dbtfy_upsell_bundles_cart": "Add selected items",
+        "dbtfy_upsell_bundles_icons": "library_add_check",
+        "dbtfy_upsell_bundles_current": "This item:",
+        "section_style": "section-border",
+        "dbtfy_upsell_bundles_reviews": true,
+        "show_automatic_bundles": true,
+        "dbtfy_upsell_bundles_limit": "2",
+        "dbtfy_upsell_bundles_position": "product",
+        "dbtfy_upsell_bundles_discount_code": "",
+        "dbtfy_upsell_bundles_discount_amount": "",
+        "dbtfy_upsell_bundles_discount_type": "%"
+      }
+    },
+    "pricing-table": {
+      "type": "dbtfy-pricing-table",
+      "settings": {
+        "show_on_desktop": true,
+        "show_on_mobile": true,
+        "title": "Pricing table",
+        "subtitle": "",
+        "section_style": "section-blank",
+        "dbtfy_button_position": "middle"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "show_product_recommendations": false,
+        "title": "Recommended for you",
+        "subtitle": "",
+        "section_style": "section-border",
+        "rows": "2",
+        "desktop_grid": "4",
+        "mobile_grid": "2",
+        "slider_related_products": true,
+        "arrows": true,
+        "dots": true,
+        "autoplay": false,
+        "autoplayspeed": 5
+      }
+    },
+    "review-widget": {
+      "type": "product-review-widget",
+      "settings": {}
+    },
+    "landing-pages": {
+      "type": "product-landing-pages",
+      "settings": {
+        "show_on_desktop": false,
+        "show_on_mobile": true,
+        "full_width": true,
+        "max_width": 1200,
+        "full_width_mobile": true,
+        "image_gap": 0,
+        "image_gap_mobile": 0,
+        "border_radius": 0,
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "show_related_products": false,
+        "related_collection": true,
+        "same_vendor": false,
+        "same_type": false,
+        "never_empty": true,
+        "title": "You may also like",
+        "subtitle": "",
+        "section_style": "section-border",
+        "rows": "1",
+        "desktop_grid": "4",
+        "mobile_grid": "2",
+        "slider_related_products": true,
+        "arrows": true,
+        "dots": true,
+        "autoplay": false,
+        "autoplayspeed": 5
+      }
+    },
+    "back-to-collection": {
+      "type": "product-back-to-collection",
+      "settings": {}
+    },
+    "quotes": {
+      "type": "quotes",
+      "settings": {
+        "show_on_desktop": true,
+        "show_on_mobile": true,
+        "title": "Testimonials",
+        "subtitle": "",
+        "section_style": "section-blank",
+        "quote_width": "60",
+        "arrows": true,
+        "dots": true,
+        "autoplay": true,
+        "autoplayspeed": 5
+      }
+    },
+    "loox-product-reviews-app-section": {
+      "type": "apps",
+      "settings": {}
+    },
+    "ss_gallery_7_AfT4KL": {
+      "type": "ss-gallery-7",
+      "blocks": {
+        "card_ttBNnH": {
+          "type": "card",
+          "settings": {
+            "title": "Title",
+            "text": "<p>Tell your story</p>",
+            "url": "",
+            "rotate": 6
+          }
+        },
+        "card_gVD6Fe": {
+          "type": "card",
+          "settings": {
+            "title": "Title",
+            "text": "<p>Tell your story</p>",
+            "url": "",
+            "rotate": -6
+          }
+        },
+        "card_txgmPx": {
+          "type": "card",
+          "settings": {
+            "title": "Title",
+            "text": "<p>Tell your story</p>",
+            "url": "",
+            "rotate": 4
+          }
+        }
+      },
+      "block_order": [
+        "card_ttBNnH",
+        "card_gVD6Fe",
+        "card_txgmPx"
+      ],
+      "name": "SS - Gallery #7",
+      "settings": {
+        "content_source": "product",
+        "max_cards": 6,
+        "cards_per_view": 3,
+        "cards_per_view_mobile": "1",
+        "cards_gap": 32,
+        "cards_gap_mobile": 16,
+        "card_padding_horizontal": 12,
+        "card_padding_horizontal_mobile": 12,
+        "card_padding_vertical": 12,
+        "card_padding_vertical_mobile": 12,
+        "card_radius": 4,
+        "card_border_thickness": 0,
+        "card_align": "center",
+        "card_align_mobile": "center",
+        "card_use_shadow": true,
+        "image_radius": 0,
+        "image_border_thickness": 0,
+        "image_ratio": "square",
+        "image_ratio_mobile": "square",
+        "image_overlay": 0,
+        "title_custom": false,
+        "title_font": "josefin_sans_n4",
+        "title_size": 18,
+        "title_size_mobile": 16,
+        "title_height": 130,
+        "title_mt": 12,
+        "title_mt_mobile": 12,
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 14,
+        "text_size_mobile": 14,
+        "text_height": 150,
+        "text_mt": 8,
+        "text_mt_mobile": 8,
+        "card_bg_color": "#FFFFFF",
+        "card_bg_hover_color": "#FFFFFF",
+        "card_border_color": "#000000",
+        "card_border_hover_color": "#222222",
+        "title_color": "#072f23",
+        "title_hover_color": "#136b4f",
+        "text_color": "#5a7268",
+        "text_hover_color": "#072f23",
+        "image_border_color": "#000000",
+        "image_overlay_color": "#FFFFFF",
+        "background_color": "#f6fbf6",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 2.5,
+        "full_width": false,
+        "content_width": 1200,
+        "border_thickness": 0,
+        "section_radius": 0,
+        "lazy": true
+      }
+    },
+    "faq": {
+      "type": "v-faq",
+      "settings": {
+        "show_section": true,
+        "badge": "FREQUENTLY ASKED QUESTIONS",
+        "title": "Got Questions? We Have Answers.",
+        "subtitle": "Everything you need to know about our products, shipping, returns, and satisfaction guarantees."
+      }
+    },
+    "3a054eec-9aa2-4123-8e6a-999e281a96ef": {
+      "type": "quotes",
+      "blocks": {
+        "template--17827630121252__3a054eec-9aa2-4123-8e6a-999e281a96ef-1675898801d74e205a-0": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "icon": "format_quote",
+            "quote": "<p>I was paying far too much each monthy for massages, cupping therapy and acupuncture to get rid of my troublesome knotts in my neck and back and thankfully I found the Nue Cup. Its a perfect solution to helping me get rid of all my pesky pains and aches with a simple hand held solution that I can apply myself with absolute ease. Its a no brainer for the price especially when you factor in the 1 year warranty, and 14 day money back guarantee! Happy I purchased mine :)</p>",
+            "author": "Andrea M.",
+            "text_alignment": "text-center",
+            "text_alignment_mobile": "text-center"
+          }
+        },
+        "template--17827630121252__3a054eec-9aa2-4123-8e6a-999e281a96ef-1675898801d74e205a-1": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "icon": "format_quote",
+            "quote": "<p>The Nue Cup has been a life changer for me. I sit and work at my computer for 6-8 hourse each day minimum and I have found myself in a chronic cycle of shoulder pain from bad posture over the years. I get flare ups of pain constantly and the Nue Cup is my go to solution, it sits right on my desk with me and instantly offers a sense of relief so I can focus on my work! I couldn't possibly recommend it more!</p>",
+            "author": "Bob T.",
+            "text_alignment": "text-center",
+            "text_alignment_mobile": "text-center"
+          }
+        },
+        "template--17827630121252__3a054eec-9aa2-4123-8e6a-999e281a96ef-1675898801d74e205a-2": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "icon": "format_quote",
+            "quote": "<p>I bought the Nue Cup to help me with my lower back pain. I worked in consutrction for over 12 years and the years have caughten up with me to say the least. My back is always getting pinched nerves, knots, and constant states of pain and discomfort. I keep a Nue Cup near me anytime im in the house for instant quick relief. It takes 10 minutes for me to feel back to normal. Such a blessing in my life, easily worth the $50.</p>",
+            "author": "Martin H.",
+            "text_alignment": "text-center",
+            "text_alignment_mobile": "text-center"
+          }
+        }
+      },
+      "block_order": [
+        "template--17827630121252__3a054eec-9aa2-4123-8e6a-999e281a96ef-1675898801d74e205a-0",
+        "template--17827630121252__3a054eec-9aa2-4123-8e6a-999e281a96ef-1675898801d74e205a-1",
+        "template--17827630121252__3a054eec-9aa2-4123-8e6a-999e281a96ef-1675898801d74e205a-2"
+      ],
+      "settings": {
+        "show_on_desktop": true,
+        "show_on_mobile": true,
+        "title": "Don't Just Take Our Word For It!",
+        "subtitle": "Hear from your returning customers!",
+        "section_style": "section-blank",
+        "quote_width": "80",
+        "arrows": true,
+        "dots": true,
+        "autoplay": true,
+        "autoplayspeed": 5
+      }
+    }
+  },
+  "order": [
+    "main",
+    "upsell-bundles",
+    "pricing-table",
+    "product-recommendations",
+    "review-widget",
+    "landing-pages",
+    "related-products",
+    "back-to-collection",
+    "quotes",
+    "loox-product-reviews-app-section",
+    "ss_gallery_7_AfT4KL",
+    "faq",
+    "3a054eec-9aa2-4123-8e6a-999e281a96ef"
+  ]
+}

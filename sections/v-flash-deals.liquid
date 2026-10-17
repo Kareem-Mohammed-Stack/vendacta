@@ -1,0 +1,211 @@
+<style>
+  .v-flash-deals-section {
+    padding: 4rem 0;
+    background: radial-gradient(circle at 50% 50%, #fef2f2 0%, #ffffff 100%);
+    border-bottom: 1px solid rgba(226, 33, 32, 0.1);
+  }
+  .v-flash-deals-wrapper {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  .v-flash-deals-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .v-flash-deals-title-box {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .v-flash-deals-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #e22120;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .v-flash-deals-title svg {
+    width: 32px;
+    height: 32px;
+    fill: currentColor;
+  }
+  
+  /* Countdown Timer */
+  .v-countdown-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .v-countdown-item {
+    background: #e22120;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 0.5rem;
+    min-width: 44px;
+    text-align: center;
+    border-radius: 8px;
+    line-height: 1;
+    box-shadow: 0 4px 10px rgba(226, 33, 32, 0.2);
+  }
+  .v-countdown-sep {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #e22120;
+    line-height: 1;
+  }
+
+  .v-flash-deals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .v-flash-deals-grid .grid__item {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin-bottom: 0 !important;
+  }
+
+  @media screen and (max-width: 1023px) {
+    .v-flash-deals-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .v-flash-deals-grid .grid__item {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+  }
+</style>
+
+<div class="v-flash-deals-section" data-section-id="{{ section.id }}" data-section-type="flash-deals">
+  <div class="v-flash-deals-wrapper">
+    <div class="v-flash-deals-header">
+      <div class="v-flash-deals-title-box">
+        <h2 class="v-flash-deals-title">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+          {{ section.settings.title }}
+        </h2>
+        
+        <div class="v-countdown-box" id="v-countdown-{{ section.id }}" data-end-time="{{ section.settings.end_time }}">
+          <div class="v-countdown-item" id="cd-hours-{{ section.id }}">00</div>
+          <div class="v-countdown-sep">:</div>
+          <div class="v-countdown-item" id="cd-minutes-{{ section.id }}">00</div>
+          <div class="v-countdown-sep">:</div>
+          <div class="v-countdown-item" id="cd-seconds-{{ section.id }}">00</div>
+        </div>
+      </div>
+      
+      {%- if section.settings.collection != blank -%}
+        <a href="{{ collections[section.settings.collection].url }}" class="v-cat-prod-view-all" style="color: #e22120;">
+          Shop All Deals <span aria-hidden="true">&rarr;</span>
+        </a>
+      {%- endif -%}
+    </div>
+    
+    <div class="v-flash-deals-grid">
+      {%- assign collection = collections[section.settings.collection] -%}
+      {%- assign limit = section.settings.limit -%}
+      
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: limit -%}
+          {%- render 'product-grid-item', product: product, grid_item_width: '' -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          {%- render 'product-grid-item', emptyState: true, grid_item_width: '' -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const countdownEl = document.getElementById('v-countdown-{{ section.id }}');
+    if(!countdownEl) return;
+    
+    // For demo purposes, if no target date is set, default to 24 hours from load.
+    let targetDateStr = countdownEl.getAttribute('data-end-time');
+    let targetDate = new Date(targetDateStr).getTime();
+    
+    if (isNaN(targetDate) || targetDate <= new Date().getTime()) {
+        targetDate = new Date().getTime() + (24 * 60 * 60 * 1000); // 24 hours from now
+    }
+
+    const hoursEl = document.getElementById('cd-hours-{{ section.id }}');
+    const minutesEl = document.getElementById('cd-minutes-{{ section.id }}');
+    const secondsEl = document.getElementById('cd-seconds-{{ section.id }}');
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        hoursEl.innerText = "00";
+        minutesEl.innerText = "00";
+        secondsEl.innerText = "00";
+        return;
+      }
+
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      hoursEl.innerText = hours < 10 ? '0' + hours : hours;
+      minutesEl.innerText = minutes < 10 ? '0' + minutes : minutes;
+      secondsEl.innerText = seconds < 10 ? '0' + seconds : seconds;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Flash Deals",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Flash Deals"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "End Time (e.g. 2026-12-31T23:59:59)",
+      "info": "If left blank or expired, it will default to a 24-hour countdown for demo purposes."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Deals Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products limit",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flash Deals"
+    }
+  ]
+}
+{% endschema %}

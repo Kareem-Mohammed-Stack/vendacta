@@ -1,0 +1,234 @@
+{%- liquid
+  assign landing_pages = product.metafields.custom.landing_pages.value
+  assign has_landing_pages = false
+
+  if landing_pages != blank
+    for file in landing_pages
+      if file != blank
+        assign has_landing_pages = true
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{%- if has_landing_pages -%}
+  <div id="section-{{ section.id }}"
+       class="pdp-landing-pages-section{% unless section.settings.show_on_desktop %} medium--hide large--hide{% endunless %}{% unless section.settings.show_on_mobile %} small--hide{% endunless %}"
+       data-section-id="{{ section.id }}"
+       data-section-type="product-landing-pages">
+
+    <style>
+      #section-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        background-color: {{ section.settings.background_color | default: 'transparent' }};
+      }
+      #section-{{ section.id }} .pdp-landing-pages-container {
+        display: flex;
+        flex-direction: column;
+        gap: {{ section.settings.image_gap }}px;
+        margin: 0 auto;
+        {% if section.settings.full_width %}
+          width: 100%;
+          max-width: 100%;
+          padding-left: 0;
+          padding-right: 0;
+        {% else %}
+          max-width: {{ section.settings.max_width }}px;
+          width: 100%;
+          padding-left: 15px;
+          padding-right: 15px;
+        {% endif %}
+      }
+      #section-{{ section.id }} .pdp-landing-page-item {
+        width: 100%;
+        line-height: 0;
+        display: block;
+        margin: 0 auto;
+      }
+      #section-{{ section.id }} .pdp-landing-page-image,
+      #section-{{ section.id }} .pdp-landing-page-media {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0 auto;
+        border-radius: {{ section.settings.border_radius }}px;
+      }
+      @media (max-width: 767px) {
+        #section-{{ section.id }} {
+          padding-top: {{ section.settings.padding_top_mobile }}px;
+          padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+        }
+        #section-{{ section.id }} .pdp-landing-pages-container {
+          gap: {{ section.settings.image_gap_mobile }}px;
+          {% if section.settings.full_width_mobile %}
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            max-width: 100% !important;
+          {% endif %}
+        }
+        {% if section.settings.full_width_mobile %}
+        #section-{{ section.id }} .pdp-landing-page-image,
+        #section-{{ section.id }} .pdp-landing-page-media {
+          border-radius: 0px;
+        }
+        {% endif %}
+      }
+    </style>
+
+    <div class="pdp-landing-pages-container">
+      {%- for file in landing_pages -%}
+        {%- if file != blank -%}
+          <div class="pdp-landing-page-item">
+            {%- if file.media_type == 'video' -%}
+              {{ file | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: true, class: 'pdp-landing-page-media' }}
+            {%- else -%}
+              <img class="pdp-landing-page-image"
+                   src="{{ file | image_url: width: 1400 }}"
+                   srcset="{{ file | image_url: width: 360 }} 360w,
+                           {{ file | image_url: width: 540 }} 540w,
+                           {{ file | image_url: width: 720 }} 720w,
+                           {{ file | image_url: width: 900 }} 900w,
+                           {{ file | image_url: width: 1080 }} 1080w,
+                           {{ file | image_url: width: 1296 }} 1296w,
+                           {{ file | image_url: width: 1512 }} 1512w,
+                           {{ file | image_url: width: 1728 }} 1728w,
+                           {{ file | image_url: width: 2048 }} 2048w"
+                   sizes="{% if section.settings.full_width %}100vw{% else %}(max-width: 768px) 100vw, {{ section.settings.max_width }}px{% endif %}"
+                   alt="{{ file.alt | default: product.title | escape }}"
+                   loading="lazy"
+                   {% if file.width != blank %}width="{{ file.width }}"{% endif %}
+                   {% if file.height != blank %}height="{{ file.height }}"{% endif %}>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product Landing Pages",
+  "class": "product-landing-pages-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_on_desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width on desktop",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 600,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Desktop maximum width",
+      "default": 1200
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_mobile",
+      "label": "Full width on mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "image_gap",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Gap between images (desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_gap_mobile",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Gap between images (mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Image corner radius",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding (desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding (desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding (mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding (mobile)",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Landing Pages",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

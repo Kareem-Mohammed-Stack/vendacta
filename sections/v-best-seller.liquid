@@ -1,0 +1,357 @@
+{%- liquid
+  assign product = all_products[section.settings.featured_product]
+  assign heading = section.settings.heading
+  assign subheading = section.settings.subheading
+  assign button_label = section.settings.button_label
+
+  if product == blank
+    assign product = collections['all'].products.first
+  endif
+
+  if product == blank
+    assign is_onboarding = true
+  else
+    assign is_onboarding = false
+  endif
+-%}
+
+<style>
+  /* -------------------------------------------------------------------------
+     VENDACTA BEST SELLER SECTION - PREMIUM SHOWCASE
+     ------------------------------------------------------------------------- */
+  .v-best-seller-wrapper {
+    position: relative !important;
+    width: 100% !important;
+    background: 
+      radial-gradient(circle at 80% 20%, rgba(228, 246, 226, 0.8) 0%, transparent 40%),
+      radial-gradient(circle at 20% 80%, rgba(228, 246, 226, 0.6) 0%, transparent 45%),
+      linear-gradient(135deg, #f6fbf6 0%, #ffffff 50%, #f6fbf6 100%) !important;
+    padding: 6rem 0 !important;
+    overflow: hidden !important;
+    color: #072f23 !important;
+    border-top: 1px solid rgba(7, 47, 35, 0.05) !important;
+    border-bottom: 1px solid rgba(7, 47, 35, 0.05) !important;
+  }
+
+  /* Decorative Ambient Blur */
+  .v-best-seller-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(228, 246, 226, 0.5) 0%, transparent 70%);
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .v-bs-container {
+    max-width: 1320px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  /* Section Header */
+  .v-bs-header {
+    text-align: center !important;
+    margin-bottom: 4rem !important;
+  }
+
+  .v-bs-heading {
+    font-size: 2.5rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.02em !important;
+    margin-bottom: 1rem !important;
+    text-transform: uppercase !important;
+    background: linear-gradient(135deg, #072f23 0%, #136b4f 50%, #072f23 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  .v-bs-subheading {
+    font-size: 1.1rem !important;
+    color: rgba(7, 47, 35, 0.8) !important;
+    max-width: 600px !important;
+    margin: 0 auto !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Split Layout */
+  .v-bs-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 4rem !important;
+    align-items: center !important;
+    background: #ffffff !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(7, 47, 35, 0.08) !important;
+    border-radius: 32px !important;
+    padding: 3rem !important;
+    box-shadow: 0 15px 40px rgba(7, 47, 35, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.5) !important;
+  }
+
+  @media (max-width: 992px) {
+    .v-bs-grid {
+      grid-template-columns: 1fr !important;
+      gap: 3rem !important;
+      padding: 2rem !important;
+    }
+  }
+
+  /* Product Image Stage */
+  .v-bs-image-stage {
+    position: relative !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .v-bs-image-wrapper {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 450px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 24px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 2rem !important;
+  }
+
+  .v-bs-image-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    height: 70%;
+    background: radial-gradient(circle, rgba(228, 246, 226, 0.8) 0%, transparent 60%);
+    filter: blur(40px);
+    z-index: 0;
+  }
+
+  .v-bs-img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    position: relative !important;
+    z-index: 1 !important;
+    filter: drop-shadow(0 15px 30px rgba(7, 47, 35, 0.15)) !important;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+
+  .v-bs-grid:hover .v-bs-img {
+    transform: translateY(-10px) scale(1.05) !important;
+  }
+
+  /* Product Info */
+  .v-bs-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+
+  .v-bs-badge {
+    display: inline-block !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(7, 47, 35, 0.1) !important;
+    color: #072f23 !important;
+    padding: 0.4rem 1rem !important;
+    border-radius: 9999px !important;
+    font-size: 0.8rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    width: max-content !important;
+  }
+
+  .v-bs-title {
+    font-size: 2.2rem !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    color: #072f23 !important;
+    margin: 0 !important;
+  }
+
+  .v-bs-price-box {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 1rem !important;
+  }
+
+  .v-bs-price {
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    color: #072f23 !important;
+  }
+
+  .v-bs-compare-price {
+    font-size: 1.2rem !important;
+    color: rgba(7, 47, 35, 0.5) !important;
+    text-decoration: line-through !important;
+  }
+
+  .v-bs-desc {
+    font-size: 1.05rem !important;
+    line-height: 1.7 !important;
+    color: rgba(7, 47, 35, 0.8) !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* CTA Button */
+  .v-bs-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.75rem !important;
+    background: #072f23 !important;
+    color: #ffffff !important;
+    padding: 1.1rem 2.8rem !important;
+    font-size: 1.1rem !important;
+    font-weight: 800 !important;
+    border-radius: 9999px !important;
+    text-decoration: none !important;
+    box-shadow: 0 10px 30px rgba(7, 47, 35, 0.3) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    width: max-content !important;
+    margin-top: 1rem !important;
+  }
+
+  .v-bs-btn:hover {
+    transform: translateY(-3px) scale(1.02) !important;
+    background: #136b4f !important;
+    color: #ffffff !important;
+    box-shadow: 0 15px 35px rgba(7, 47, 35, 0.4) !important;
+  }
+
+  .v-bs-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+    transition: transform 0.3s ease !important;
+  }
+
+  .v-bs-btn:hover svg {
+    transform: translateX(4px) !important;
+  }
+</style>
+
+<div class="v-best-seller-wrapper" data-section-id="{{ section.id }}" data-section-type="best-seller-section">
+  <div class="v-bs-container">
+    
+    {%- if heading != blank or subheading != blank -%}
+      <div class="v-bs-header">
+        {%- if heading != blank -%}
+          <h2 class="v-bs-heading">{{ heading | escape }}</h2>
+        {%- endif -%}
+        {%- if subheading != blank -%}
+          <p class="v-bs-subheading">{{ subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="v-bs-grid">
+      <!-- Product Image -->
+      <div class="v-bs-image-stage">
+        <div class="v-bs-image-wrapper">
+          {%- if is_onboarding -%}
+            {{ 'product-1' | placeholder_svg_tag: 'v-bs-img' }}
+          {%- else -%}
+            {%- assign img_url = product.featured_media | img_url: '800x800' -%}
+            <img src="{{ img_url }}" alt="{{ product.title | escape }}" class="v-bs-img lazyload" />
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="v-bs-info">
+        <div class="v-bs-badge">Top Rated</div>
+        
+        <h3 class="v-bs-title">
+          {%- if is_onboarding -%}
+            Example Product Title
+          {%- else -%}
+            {{ product.title }}
+          {%- endif -%}
+        </h3>
+
+        <div class="v-bs-price-box">
+          <span class="v-bs-price">
+            {%- if is_onboarding -%}
+              $99.99
+            {%- else -%}
+              {{ product.price | money }}
+            {%- endif -%}
+          </span>
+          {%- if is_onboarding == false and product.compare_at_price > product.price -%}
+            <span class="v-bs-compare-price">{{ product.compare_at_price | money }}</span>
+          {%- endif -%}
+        </div>
+
+        <div class="v-bs-desc">
+          {%- if is_onboarding -%}
+            This is a short description of the example product. It highlights the key features and benefits that make it a winner.
+          {%- else -%}
+            {%- if product.description != blank -%}
+              {{ product.description | strip_html | truncatewords: 30 }}
+            {%- else -%}
+              Experience the ultimate performance and design with our top-rated product, loved by thousands of customers worldwide.
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+
+        <a href="{%- if is_onboarding -%}#{%- else -%}{{ product.url }}{%- endif -%}" class="v-bs-btn">
+          {{ button_label }}
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Vendacta Best Seller",
+  "class": "index-section v-best-seller-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "OUR WINNER PRODUCT"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Experience the ultimate performance and design."
+    },
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Select Product"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Shop Now"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vendacta Best Seller",
+      "category": "Vendacta Premium"
+    }
+  ]
+}
+{% endschema %}

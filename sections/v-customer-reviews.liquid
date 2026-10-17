@@ -1,0 +1,329 @@
+<style>
+  .v-reviews-section {
+    padding: 5rem 1rem;
+    background: #f6fbf6;
+    overflow: hidden;
+  }
+
+  .v-reviews-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .v-reviews-title {
+    color: #072f23;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .v-reviews-container {
+    position: relative;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  .v-reviews-carousel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    overflow: visible;
+    padding: 0.25rem 0;
+  }
+
+  .v-review-card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 1.5rem 1.25rem;
+    box-sizing: border-box;
+    box-shadow: 0 8px 25px rgba(7, 47, 35, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media screen and (min-width: 768px) {
+    .v-reviews-carousel {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .v-review-card {
+      padding: 3rem 2.5rem;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .v-reviews-carousel {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .v-review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(7, 47, 35, 0.12);
+  }
+
+  .v-review-stars {
+    color: #f5b041;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    line-height: 1;
+  }
+
+  .v-review-text {
+    font-size: 1.15rem;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+    font-style: italic;
+  }
+
+  .v-review-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid rgba(7, 47, 35, 0.1);
+    padding-top: 1.5rem;
+  }
+
+  .v-review-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #072f23;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+  }
+
+  .v-review-meta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .v-review-name {
+    font-weight: 800;
+    color: #072f23;
+    font-size: 1.1rem;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .v-review-verified {
+    color: #136b4f;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .v-carousel-arrow {
+    display: none !important;
+  }
+
+  .v-carousel-arrow svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .v-carousel-arrow:active {
+    transform: scale(0.95);
+  }
+
+  .v-arrow-prev {
+    left: 10px !important; /* Inside the container/card edge */
+    right: auto !important;
+  }
+  .v-arrow-next {
+    left: auto !important;
+    right: 10px !important; /* Inside the container/card edge */
+  }
+
+  @media screen and (max-width: 1400px) {
+    .v-arrow-prev {
+      left: 5px !important;
+      right: auto !important;
+    }
+    .v-arrow-next {
+      left: auto !important;
+      right: 5px !important;
+    }
+  }
+</style>
+
+<div class="v-reviews-section">
+  {%- if section.settings.title != blank -%}
+    <div class="v-reviews-header">
+      <h2 class="v-reviews-title">{{ section.settings.title }}</h2>
+    </div>
+  {%- endif -%}
+
+  <div class="v-reviews-container">
+    <button class="v-carousel-arrow v-arrow-prev" aria-label="Previous Reviews">
+      <svg viewBox="0 0 24 24">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+
+    <div class="v-reviews-carousel">
+      {%- for block in section.blocks -%}
+        <div class="v-review-card" {{ block.shopify_attributes }}>
+          <div class="v-review-stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+            {%- for i in (1..5) -%}
+              {%- if i <= block.settings.rating -%}★{%- else -%}☆{%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          <div class="v-review-text">"{{ block.settings.text }}"</div>
+
+          <div class="v-review-author">
+            <div class="v-review-avatar">
+              {{ block.settings.author | slice: 0, 1 | upcase }}
+            </div>
+            <div class="v-review-meta">
+              <h4 class="v-review-name">{{ block.settings.author }}</h4>
+              <span class="v-review-verified">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                Verified Buyer
+              </span>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <button class="v-carousel-arrow v-arrow-next" aria-label="Next Reviews">
+      <svg viewBox="0 0 24 24">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const section = document.querySelector('#shopify-section-{{ section.id }}');
+    if (!section) return;
+
+    const carousel = section.querySelector('.v-reviews-carousel');
+    const prevBtn = section.querySelector('.v-arrow-prev');
+    const nextBtn = section.querySelector('.v-arrow-next');
+
+    if (!carousel || !prevBtn || !nextBtn) return;
+
+    const getScrollAmount = () => {
+      const card = carousel.querySelector('.v-review-card');
+      const gap = parseInt(window.getComputedStyle(carousel).gap) || 24;
+      return card ? card.offsetWidth + gap : 350;
+    };
+
+    prevBtn.addEventListener('click', () => {
+      carousel.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      carousel.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Customer Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Headline",
+      "default": "What Our Customers Say"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review Text",
+          "default": "Absolutely incredible product. The build quality is amazing and it arrived much faster than I expected. I've already recommended it to all my friends!"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Customer Name",
+          "default": "Jane Doe"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "author": "Michael S.",
+            "text": "This completely exceeded my expectations. The modern aesthetic fits perfectly with my setup. Highly recommend!"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author": "Sarah J.",
+            "text": "I was hesitant at first, but the quality is undeniable. Customer service was also very helpful when I had a question."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author": "David K.",
+            "text": "Simply the best purchase I've made this year. Premium feel from the moment you unbox it."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author": "Emily R.",
+            "text": "Beautiful design and robust functionality. I use this every single day now."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

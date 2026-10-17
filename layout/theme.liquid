@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="{{ shop.locale }}">
+  <head>
+    <!-- Basic page needs -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,shrink-to-fit=no">
+    <meta name="theme-color" content="{{ settings.color_body_bg }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="author" content="Debutify">
+
+    {% # theme-check-disable %}
+    <!-- Preconnect external resources -->
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    <link rel="preconnect" href="https://shop.app" crossorigin>
+    <link rel="preconnect" href="https://monorail-edge.shopifysvc.com">
+
+    {%- if content_for_layout contains "product-template" -%}
+      <link rel="preconnect" href="https://godog.shopifycloud.com">
+
+      {%- if settings.enable_payment_button -%}
+        <link rel="preconnect" href="https://pay.google.com" crossorigin>
+        <link rel="preconnect" href="https://play.google.com" crossorigin>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if content_for_layout contains "featured-video" -%}
+      <link rel="preconnect" href="https://www.youtube.com">
+    {%- endif -%}
+
+    {%- if content_for_layout contains "map" -%}
+      <link rel="preconnect" href="https://maps.googleapis.com">
+    {%- endif -%}
+    {%- if request.page_type == "contact" or request.page_type == "product" or request.page_type == "captcha" -%}
+      <link rel="preconnect" href="https://www.google.com">
+      <link rel="preconnect" href="https://www.gstatic.com">
+      <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="preconnect" href="https://www.recaptcha.net" crossorigin>
+    {%- endif -%}
+
+    <link rel="preconnect" href="https://debutify.com">
+
+    {%- if settings.dbtfy_automatic_geolocation -%}
+      <link rel="preconnect" href="https://api.teathemes.net" crossorigin>
+    {%- endif -%}
+
+    {%- if settings.dbtfy_instagram_feed -%}
+      <link rel="preconnect" href="https://graph.instagram.com/" crossorigin>
+    {%- endif -%}
+
+    {%- if settings.dbtfy_facebook_messenger -%}
+      <link rel="preconnect" href="https://www.facebook.com/" crossorigin>
+      <link rel="preconnect" href="https://www.facebook.com/">
+    {%- endif -%}
+    {% # theme-check-enable %}
+
+    {%- liquid
+      assign accent_family = settings.accent_family
+      assign base_family = settings.base_family
+      assign header_family = settings.header_family
+      assign base_family_bold = base_family | font_modify: "weight", "bolder"
+      assign base_family_italic = base_family | font_modify: "style", "italic"
+      assign base_family_bold_italic = base_family_bold | font_modify: "style", "italic"
+      assign accent_family_bold = accent_family | font_modify: "weight", "bolder"
+      assign icon_split = settings.icon | split: "-"
+      capture icon_family
+        for icon in icon_split
+          unless forloop.last == true
+            echo icon | capitalize | append: " "
+          else
+            echo icon | capitalize
+          endunless
+        endfor
+      endcapture
+    -%}
+
+    <!-- Preload assets -->
+    {{ header_family | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ accent_family | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ base_family | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ settings.icon | append: ".woff2" | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ "jquery-2.2.3.min.js" | asset_url | preload_tag: as: 'script' }}
+    {{ "theme.min.js" | asset_url | preload_tag: as: 'script' }}
+    {{ "lazysizes.min.js" | asset_url | preload_tag: as: 'script' }}
+    {{ "dbtfy-addons.min.js" | asset_url | preload_tag: as: 'script' }}
+
+    {%- if canonical_url != blank -%}
+      <link rel="canonical" href="{{ canonical_url }}">
+    {%- endif -%}
+
+    <!-- Fav icon -->
+    {%- assign favicon_url = settings.favicon | image_url: width: 100, height: 100, crop: "center" -%}
+
+    {%- if settings.favicon == blank -%}
+      {%- assign favicon_url = "data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQEAYAAABPYyMiAAAABmJLR0T///////8JWPfcAAAACXBIWXMAAABIAAAASABGyWs+AAAAF0lEQVRIx2NgGAWjYBSMglEwCkbBSAcACBAAAeaR9cIAAAAASUVORK5CYII=" -%}
+    {%- endif -%}
+
+    <link sizes="192x192" rel="shortcut icon" type="image/png" id="favicon" href="{{ favicon_url }}">
+
+    <!-- Title and description -->
+    <title>
+      {{ page_title }}{% if current_tags %}{%- assign meta_tags = current_tags | join: ", " -%} &ndash; {{ "general.meta.tags" | t: tags: meta_tags }}{% endif %}{% if current_page != 1 %} &ndash; {{ "general.meta.page" | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    <!-- Social meta -->
+    {%- render "social-meta-tags" -%}
+
+    <!-- CSS  -->
+    {{ "theme.scss.css" | asset_url | stylesheet_tag: preload: true }}
+
+    {%- if settings.dbtfy_delivery_date -%}
+      {{ "flatpickr.min.css" | asset_url | stylesheet_tag }}
+    {%- endif -%}
+
+    <!-- Load fonts independently to prevent rendering blocks -->
+    <style>
+      {{ header_family | font_face: font_display: "swap" }}
+      {{ accent_family | font_face: font_display: "swap" }}
+      {{ base_family | font_face: font_display: "swap" }}
+      {{ base_family_bold | font_face: font_display: "swap" }}
+      {{ base_family_italic | font_face: font_display: "swap" }}
+      {{ base_family_bold_italic | font_face: font_display: "swap" }}
+      {{ accent_family_bold | font_face: font_display: "swap" }}
+      @font-face {
+        font-family: {{ icon_family }};
+        font-weight: 400;
+        font-style: normal;
+        font-display: block;
+        src: url({{ settings.icon | append: ".woff2" | asset_url }}) format("woff2");
+      }
+    </style>
+
+    <!-- Google Tag Manager -->
+    {%- if settings.google_tag_manager_id != blank -%}
+      <script>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer',{{ settings.google_tag_manager_id | json }});
+      </script>
+    {%- endif -%}
+
+    <!-- Theme strings and settings -->
+    {%- render "translations-js" -%}
+
+    <!-- JS -->
+    <script src="{{ 'jquery-2.2.3.min.js' | asset_url }}" defer="defer"></script>
+
+    <script src="{{ 'theme.min.js' | asset_url }}" defer="defer"></script>
+
+    <script src="{{ 'lazysizes.min.js' | asset_url }}" async="async"></script>
+
+    {%- if settings.show_currency_selector -%}
+      {%- if settings.dbtfy_custom_currencies or shop.enabled_currencies.size > 1 and settings.dbtfy_cart_goal -%}
+        {% # theme-check-disable %}
+        <script type="text/javascript" src="/services/javascripts/currencies.js" data-no-instant defer="defer"></script>
+        {% # theme-check-enable %}
+        <script src="{{ 'jquery.currencies.min.js' | asset_url }}" defer="defer"></script>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if request.page_type contains "customers/" -%}
+      <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    <!-- Header hook for plugins -->
+    {{ content_for_header }}
+
+    {% render 'review-head' %}
+  
+  <!-- Global Hero & Theme Palette Override -->
+  <style id="custom-hero-override">
+    /* Force Global Linear Blue Dark Gradient Background on ALL Sections */
+    html,
+    body,
+    #MainContent,
+    .main-content,
+    #shopify-section-hero,
+    #shopify-section-hero .hero-container,
+    #shopify-section-hero .hero,
+    #shopify-section-hero .hero-index,
+    #shopify-section-hero .hero__slide,
+    .hero-container,
+    .hero,
+    .hero-index,
+    .hero__slide,
+    [data-section-type="product-grid-section"],
+    .product-grid-section,
+    #shopify-section-featured-products,
+    .featured-products,
+    .section-blank,
+    .box,
+    .wrapper,
+    .v-pdp-live-bar {
+      background: radial-gradient(circle at 85% 30%, rgba(7, 47, 35, 0.03) 0%, transparent 55%),
+                  linear-gradient(135deg, #f6fbf6 0%, #e4f6e2 40%, #ffffff 75%, #f6fbf6 100%) !important;
+      background-color: #f6fbf6 !important;
+      color: #072f23 !important;
+    }
+
+    .v-pdp-live-bar .wrapper {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+
+    /* Section Header Titles & Subtitles Typography */
+    .section-header__title,
+    h2.section-header__title,
+    .store-section h2,
+    #shopify-section-featured-products h2 {
+      color: #072f23 !important;
+      font-weight: 800 !important;
+      font-size: 2.5rem !important;
+      letter-spacing: -0.02em !important;
+      text-shadow: 0 4px 15px rgba(7, 47, 35, 0.15) !important;
+    }
+
+    .section-header__subtitle,
+    p.section-header__subtitle,
+    .store-section p,
+    #shopify-section-featured-products p {
+      color: rgba(7, 47, 35, 0.8) !important;
+      font-size: 1.1rem !important;
+      max-width: 700px !important;
+      margin: 0.5rem auto 2.5rem auto !important;
+    }
+
+    /* Force 100% High-Legibility Crisp White Typography */
+    #shopify-section-hero .hero__title,
+    #shopify-section-hero .hero__title.page-title,
+    #shopify-section-hero .mega-title,
+    #shopify-section-hero h1,
+    #shopify-section-hero h2,
+    .hero__title,
+    .hero__title.page-title,
+    .mega-title,
+    .hero-content h2 {
+      color: #072f23 !important;
+      -webkit-text-fill-color: #072f23 !important;
+      text-shadow: 0 4px 15px rgba(7, 47, 35, 0.1) !important;
+    }
+
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+    }
+
+    /* Mobile Navbar Hamburger & Left Nav Icons - Solid Black */
+    .js-drawer-open-button-left,
+    .js-drawer-open-button-left .icon,
+    .js-drawer-open-button-left span,
+    .js-drawer-open-button-left svg,
+    .js-drawer-open-button-left i,
+    .nav-container-left-icons .site-nav__link,
+    .nav-container-left-icons .site-nav__link span,
+    .nav-container-left-icons .site-nav__link svg,
+    .site-header .site-nav__link--icon {
+      color: #000000 !important;
+      fill: #000000 !important;
+      stroke: #000000 !important;
+    }
+
+    #shopify-section-hero .hero__title span,
+    #shopify-section-hero .hero__title strong,
+    #shopify-section-hero .hero__title .gradient-text,
+    .hero__title span,
+    .hero__title strong {
+      color: #136b4f !important;
+    }
+
+    .hero__title .gradient-text {
+      color: #136b4f !important;
+      background: linear-gradient(135deg, #072f23 0%, #136b4f 50%, #072f23 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+
+    #shopify-section-hero .hero__text,
+    #shopify-section-hero .rte.hero__text,
+    .hero__text,
+    .rte.hero__text {
+      color: rgba(7, 47, 35, 0.8) !important;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.4) !important;
+    }
+
+    /* Opened FAQ Card Toggle Icon - Website Linear Green */
+    .v-ref-faq-card.open .v-ref-faq-toggle-icon {
+      background: linear-gradient(135deg, #072f23 0%, #136b4f 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(7, 47, 35, 0.4) !important;
+    }
+
+    #shopify-section-hero .hero__btn,
+    #shopify-section-hero .hero .btn,
+    .hero__btn,
+    .hero .btn {
+      background: #072f23 !important;
+      color: #ffffff !important;
+      font-weight: 800 !important;
+      border-radius: 9999px !important;
+      box-shadow: 0 10px 30px rgba(7, 47, 35, 0.4) !important;
+    }
+
+    /* Multiply Blend Mode on product media image */
+    #shopify-section-hero .hero-image img,
+    #shopify-section-hero .media img,
+    .hero-image img,
+    .media img {
+      mix-blend-mode: multiply !important;
+    }
+
+    /* Restructure product grid container */
+    #product-grid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+      gap: 1.5rem !important;
+      align-items: stretch !important;
+    }
+
+    .grid__item.grid-product,
+    .grid-view-item {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      box-sizing: border-box !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* Premium product card */
+    .v-product-card {
+      --v-card-ink: #072f23;
+      --v-card-accent: #136b4f;
+      --v-card-muted: rgba(7, 47, 35, 0.58);
+      --v-card-line: rgba(7, 47, 35, 0.08);
+      background: #ffffff !important;
+      border: 1px solid var(--v-card-line) !important;
+      border-radius: 16px !important;
+      padding: 0 !important;
+      position: relative !important;
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      height: 100% !important;
+      flex: 1 1 auto !important;
+      align-self: stretch !important;
+      box-shadow: 0 1px 2px rgba(7, 47, 35, 0.04) !important;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease !important;
+      text-align: left !important;
+      color: var(--v-card-ink) !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+    }
+
+    .v-product-card:hover {
+      transform: translateY(-4px) !important;
+      border-color: rgba(7, 47, 35, 0.14) !important;
+      box-shadow: 0 18px 40px rgba(7, 47, 35, 0.1) !important;
+    }
+
+    .v-product-card--sold-out {
+      opacity: 0.78 !important;
+    }
+
+    .v-card-media {
+      position: relative !important;
+      background:
+        radial-gradient(circle at 70% 20%, rgba(228, 246, 226, 0.9) 0%, transparent 55%),
+        linear-gradient(165deg, #f6fbf6 0%, #eef7ee 55%, #f8fcf8 100%) !important;
+    }
+
+    .v-card-top-bar {
+      position: absolute !important;
+      top: 0.85rem !important;
+      left: 0.85rem !important;
+      right: 0.85rem !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: flex-start !important;
+      z-index: 5 !important;
+      pointer-events: none !important;
+    }
+
+    .v-card-top-spacer {
+      width: 1px !important;
+      height: 1px !important;
+    }
+
+    .v-badge-sale {
+      pointer-events: none !important;
+      background: var(--v-card-ink) !important;
+      color: #ffffff !important;
+      font-size: 0.68rem !important;
+      font-weight: 700 !important;
+      padding: 0.3rem 0.55rem !important;
+      border-radius: 6px !important;
+      letter-spacing: 0.04em !important;
+      text-transform: uppercase !important;
+      line-height: 1 !important;
+    }
+
+    .v-badge-sale--muted {
+      background: rgba(7, 47, 35, 0.55) !important;
+    }
+
+    .v-btn-wishlist {
+      pointer-events: auto !important;
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 10px !important;
+      background: rgba(255, 255, 255, 0.92) !important;
+      border: 1px solid rgba(7, 47, 35, 0.08) !important;
+      backdrop-filter: blur(8px) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      color: var(--v-card-ink) !important;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+      padding: 0 !important;
+    }
+
+    .v-btn-wishlist:hover,
+    .v-btn-wishlist.wl-active {
+      color: #b42318 !important;
+      background: #ffffff !important;
+      border-color: rgba(180, 35, 24, 0.18) !important;
+    }
+
+    .v-btn-wishlist.wl-active .v-wishlist-heart-icon {
+      fill: currentColor !important;
+    }
+
+    .v-card-img-box {
+      width: 100% !important;
+      aspect-ratio: 1 / 1 !important;
+      overflow: hidden !important;
+      margin: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+      padding: 1.35rem !important;
+      box-sizing: border-box !important;
+      text-decoration: none !important;
+    }
+
+    .v-card-img-box img,
+    .v-card-img-box .placeholder-svg {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      pointer-events: none !important;
+      -webkit-user-drag: none !important;
+      user-select: none !important;
+    }
+
+    .v-product-card:hover .v-card-img-box img {
+      transform: scale(1.06) !important;
+    }
+
+    .v-card-content-box {
+      display: flex !important;
+      flex-direction: column !important;
+      flex: 1 1 auto !important;
+      justify-content: space-between !important;
+      gap: 1rem !important;
+      padding: 1.05rem 1.15rem 1.15rem !important;
+      background: #ffffff !important;
+      border-top: 1px solid rgba(7, 47, 35, 0.05) !important;
+      box-sizing: border-box !important;
+    }
+
+    .v-card-meta {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.35rem !important;
+      min-width: 0 !important;
+    }
+
+    .v-card-vendor {
+      display: none !important;
+    }
+
+    .v-card-title-link {
+      text-decoration: none !important;
+      color: inherit !important;
+    }
+
+    .v-card-title {
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      word-break: break-word !important;
+      font-size: 0.95rem !important;
+      font-weight: 600 !important;
+      line-height: 1.35 !important;
+      min-height: 2.55rem !important;
+      margin: 0 !important;
+      color: var(--v-card-ink) !important;
+      letter-spacing: -0.015em !important;
+      transition: color 0.2s ease !important;
+    }
+
+    .v-product-card:hover .v-card-title {
+      color: var(--v-card-accent) !important;
+    }
+
+    .v-card-price-box {
+      display: flex !important;
+      align-items: baseline !important;
+      flex-wrap: wrap !important;
+      gap: 0.45rem !important;
+      margin-top: 0.15rem !important;
+    }
+
+    .v-price-now-bold {
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      color: #000000 !important;
+      letter-spacing: -0.02em !important;
+      line-height: 1.2 !important;
+    }
+
+    .v-price-was,
+    .v-price-was-red {
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      color: #072F23 !important;
+      text-decoration: line-through !important;
+      text-decoration-thickness: 1px !important;
+      opacity: 0.85 !important;
+    }
+
+    .v-card-action-box,
+    .v-card-atc-form {
+      width: 100% !important;
+      margin: 0 !important;
+      display: block !important;
+    }
+
+    .v-btn-buy-now,
+    .v-btn-choose-options {
+      background: transparent !important;
+      color: var(--v-card-ink) !important;
+      border: 1px solid rgba(7, 47, 35, 0.18) !important;
+      border-radius: 10px !important;
+      padding: 0.72rem 1rem !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      text-transform: none !important;
+      letter-spacing: 0.01em !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      cursor: pointer !important;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease !important;
+      text-decoration: none !important;
+      box-shadow: none !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .v-product-card:hover .v-btn-buy-now:not(:disabled),
+    .v-product-card:hover .v-btn-choose-options {
+      background: var(--v-card-ink) !important;
+      color: #ffffff !important;
+      border-color: var(--v-card-ink) !important;
+    }
+
+    .v-btn-buy-now:hover:not(:disabled),
+    .v-btn-choose-options:hover {
+      background: var(--v-card-accent) !important;
+      color: #ffffff !important;
+      border-color: var(--v-card-accent) !important;
+    }
+
+    .v-btn-buy-now:disabled {
+      opacity: 0.55 !important;
+      cursor: not-allowed !important;
+      background: rgba(7, 47, 35, 0.04) !important;
+      border-color: rgba(7, 47, 35, 0.1) !important;
+      color: var(--v-card-muted) !important;
+    }
+
+    .v-card-reviews {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      #product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.5rem !important;
+      }
+
+      .grid__item.grid-product {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .v-card-content-box {
+        padding: 0.65rem 0.6rem 0.7rem !important;
+        gap: 0.5rem !important;
+      }
+
+      .v-card-img-box {
+        padding: 0.55rem !important;
+      }
+
+      .v-card-title {
+        font-size: 0.82rem !important;
+        min-height: 2.2rem !important;
+        line-height: 1.3 !important;
+      }
+
+      .v-price-now-bold {
+        font-size: 0.9rem !important;
+      }
+
+      .v-btn-buy-now,
+      .v-btn-choose-options {
+        padding: 0.55rem 0.5rem !important;
+        font-size: 0.7rem !important;
+        border-radius: 8px !important;
+      }
+
+      .v-card-top-bar {
+        top: 0.5rem !important;
+        left: 0.5rem !important;
+        right: 0.5rem !important;
+      }
+
+      .v-btn-wishlist {
+        width: 30px !important;
+        height: 30px !important;
+        border-radius: 8px !important;
+      }
+    }
+
+    /* Floating Image */
+    .v-geo-img-wrapper {
+      position: relative !important;
+      width: 100% !important;
+      height: 220px !important;
+      margin-top: 2rem !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 5 !important;
+      text-decoration: none !important;
+    }
+
+    .v-geo-img-wrapper img {
+      max-width: 80% !important;
+      max-height: 100% !important;
+      object-fit: contain !important;
+      filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15)) !important;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    .v-geometric-card:hover .v-geo-img-wrapper img {
+      transform: scale(1.1) rotate(-2deg) !important;
+    }
+
+    /* Content Area */
+    .v-geo-content-box {
+      position: relative !important;
+      z-index: 6 !important;
+      padding: 1.5rem 1.25rem 1.25rem !important;
+      flex-grow: 1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      text-align: left !important;
+      background: transparent !important;
+    }
+
+    /* Small decorative crosses above title */
+    .v-geo-crosses {
+      color: #136b4f !important;
+      font-size: 0.8rem !important;
+      letter-spacing: 0.4em !important;
+      margin-bottom: 0.5rem !important;
+      font-weight: 800 !important;
+      opacity: 0.8 !important;
+    }
+
+    .v-geo-title {
+      color: #136b4f !important;
+      font-size: 1.2rem !important;
+      font-weight: 900 !important;
+      line-height: 1.2 !important;
+      text-transform: uppercase !important;
+      margin-bottom: 0.5rem !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+
+    .v-geo-desc {
+      color: rgba(7, 47, 35, 0.7) !important;
+      font-size: 0.8rem !important;
+      line-height: 1.4 !important;
+      margin-bottom: 1.5rem !important;
+      flex-grow: 1 !important;
+    }
+
+    /* Action Box */
+    .v-geo-action {
+      display: flex !important;
+      justify-content: center !important;
+      width: 100% !important;
+    }
+
+    .v-geo-btn {
+      background: #222222 !important;
+      color: #ffffff !important;
+      border: none !important;
+      border-radius: 9999px !important;
+      padding: 0.75rem 2rem !important;
+      font-size: 0.85rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.05em !important;
+      text-transform: uppercase !important;
+      cursor: pointer !important;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15) !important;
+      transition: all 0.2s ease !important;
+      text-decoration: none !important;
+    }
+
+    .v-geo-btn:hover {
+      background: #136b4f !important;
+      transform: translateY(-2px) !important;
+    }
+
+    /* =========================================================================
+       GLOBAL HIGH-VISIBILITY HEADLINE & TITLE STYLES (WHOLE STORE)
+       ========================================================================= */
+    h1, h2, h3, h4, h5, h6,
+    .h1, .h2, .h3, .h4, .h5, .h6,
+    .section-header__title,
+    .page-title,
+    .section-title,
+    .main-title,
+    .collection-hero__title,
+    .product-single__title,
+    .v-spotlight-title,
+    .v-cat-showcase-title,
+    .v-cat-prod-title,
+    .quotes-header-title,
+    .v-ref-faq-title,
+    .v-why-title,
+    .v-mission-title,
+    .v-featured-row-title,
+    .v-cat-section-title,
+    .v-reviews-title,
+    .v-bs-heading,
+    .v-flash-deals-title,
+    .v-cat-card-title,
+    .shopify-policy__title h1,
+    .site-nav__dropdown-heading,
+    .drawer__header-title {
+      color: #072f23 !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.02em !important;
+    }
+
+    /* Keep footer titles readable on dark background */
+    .v-footer h1, .v-footer h2, .v-footer h3, .v-footer h4, .v-footer h5, .v-footer h6,
+    .v-footer-heading,
+    .v-footer-brand-logo span {
+      color: #ffffff !important;
+      font-weight: 800 !important;
+    }
+
+    /* Subtitles and Section Eyebrows High-Contrast */
+    .section-header__subtitle,
+    .quotes-header-subtitle,
+    .v-cat-showcase-subtitle,
+    .v-why-subtitle {
+      color: #136b4f !important;
+      font-weight: 600 !important;
+    }
+
+    /* Product Page & Cart Price Colors */
+    #ProductPrice,
+    .product-single__price,
+    .product-single__price.on-sale,
+    .product-single__price.text-sale,
+    .product-price.text-sale,
+    #CartDrawer .cart__price.text-sale,
+    #CartDrawer .cart__price.text-sale .money,
+    .cart__price.text-sale,
+    .cart__price.text-sale .money {
+      color: #000000 !important;
+    }
+
+    #ComparePrice,
+    .product-single__price--compare-at,
+    .product-single__price--compare-at .money,
+    .text-strike.text-muted,
+    .product-price-compare {
+      color: #072F23 !important;
+    }
+
+    .v-pdp-discount-badge {
+      background: #072F23 !important;
+      color: #ffffff !important;
+    }
+
+    /* Compact Quantity Container fitting displayed number */
+    .qty-container,
+    .product-single__form .qty-container,
+    .product-single__quantity .qty-container,
+    [class*="quantity-product-single"] .qty-container {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: auto !important;
+      max-width: fit-content !important;
+      min-width: 0 !important;
+      border: 1px solid rgba(7, 47, 35, 0.2) !important;
+      border-radius: 9999px !important;
+      padding: 2px 4px !important;
+      background: #ffffff !important;
+      box-sizing: border-box !important;
+      margin-bottom: 0.75rem !important;
+    }
+
+    .qty-container .qty-adjust,
+    .qty-container .qty-minus,
+    .qty-container .qty-plus {
+      position: static !important;
+      width: 28px !important;
+      height: 28px !important;
+      min-width: 28px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border: none !important;
+      background: transparent !important;
+      color: #072f23 !important;
+      cursor: pointer !important;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      transition: background 0.15s ease !important;
+    }
+
+    .qty-container .qty-adjust:hover {
+      background: rgba(7, 47, 35, 0.08) !important;
+    }
+
+    .qty-container .qty-input,
+    .qty-container input[type="number"],
+    .qty-container .js-qty__num {
+      width: 32px !important;
+      min-width: 24px !important;
+      max-width: 40px !important;
+      text-align: center !important;
+      border: none !important;
+      background: transparent !important;
+      font-weight: 800 !important;
+      font-size: 0.95rem !important;
+      color: #072f23 !important;
+      padding: 0 !important;
+      height: 28px !important;
+      line-height: 28px !important;
+      -moz-appearance: textfield !important;
+    }
+
+    .qty-container input::-webkit-outer-spin-button,
+    .qty-container input::-webkit-inner-spin-button {
+      -webkit-appearance: none !important;
+      margin: 0 !important;
+    }
+
+    /* Policies Section - Bullet-free, clean & organized */
+    .v-pdp-policies-section,
+    .v-policies-container,
+    .v-policies-card,
+    .v-policies-grid,
+    .v-policy-item,
+    .v-policy-item * {
+      list-style: none !important;
+      list-style-type: none !important;
+    }
+
+    .v-policy-item::before,
+    .v-policy-item::marker {
+      display: none !important;
+      content: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .v-policies-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Scroll to Top button - Position on bottom right */
+    .btn-top,
+    .scroll-top {
+      right: 20px !important;
+      left: auto !important;
+      transform: none !important;
+    }
+
+    /* Contact Page - remove all inputs */
+    body[id*="contact"] form input,
+    body[id*="contact"] form textarea,
+    body[id*="contact"] form select,
+    body[id*="contact"] form button,
+    body[id*="contact"] .contact-form,
+    .template-page--contact input,
+    .template-page--contact textarea,
+    .template-page--contact select,
+    .template-page--contact button[type="submit"] {
+      display: none !important;
+    }
+  </style>
+
+  {% # theme-check-disable %}
+  <script defer src='https://cdn.debutify.com/scripts/production/dGhlbnVlY3VwLm15c2hvcGlmeS5jb20=/debutify_script_tags.js'></script>
+  {% # theme-check-enable %}
+</head>
+
+  <body id="{{ page_title | handle }}"
+        class="{% if settings.sticky_header %}sticky-header{% endif %}
+                 {% if settings.sticky_announcement_bar %}sticky-announcement_bar{% endif %}
+                 {% if settings.hero_header_desktop %}transparent-header--desktop{% endif %}
+                 {% if settings.hero_header_mobile %}transparent-header--mobile{% else %}transparent-header--no-mobile{% endif %}
+                 {% if settings.dbtfy_menu_bar %}menu_bar--present{% endif %}
+                 {% if customer %}customer-logged-in{% endif %}
+                 template-{{ request.page_type | handle }}">
+
+    <script src="{{ 'fancybox.min.js' | asset_url }}" defer="defer"></script>
+
+    <!-- Google Tag Manager (noscript) -->
+    {%- if settings.google_tag_manager_id != blank -%}
+      <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ settings.google_tag_manager_id }}"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    {%- endif -%}
+
+    {%- liquid
+      render 'hero-header'
+      render "toasts"
+
+      if settings.cart_type == "drawer"
+        render "drawer-cart"
+      elsif settings.cart_type == "modal"
+        render "cart-modal"
+      endif
+
+      render "drawer-search"
+      render "dbtfy-age-check"
+      render "dbtfy-cookie-box"
+      render "dbtfy-facebook-messenger"
+      render "dbtfy-newsletter-popup"
+      render "dbtfy-page-transition"
+      render "dbtfy-quick-view", type: "container"
+      render "dbtfy-social-discount"
+      render "cart-message-toast"
+      render "dbtfy-cart-reminder"
+
+      section "dbtfy-account-settings"
+      section "dbtfy-bullet-points"
+      section "dbtfy-cart-goal"
+      section "dbtfy-cart-upsell"
+      if request.page_type == "collection"
+        section "dbtfy-collection-filters"
+      endif
+      section "dbtfy-color-swatches"
+      section "dbtfy-customizable-products"
+      section "dbtfy-delivery-time"
+      section "dbtfy-product-tabs"
+      section "dbtfy-product-swatches"
+      section "dbtfy-quantity-breaks"
+      section "dbtfy-size-chart"
+      section "dbtfy-upsell-popup"
+      section "drawer-menu"
+
+    -%}
+
+    <div id="PageContainer" class="page-container">
+      <a class="visually-hidden event-focus-box" href="#mainContent">{{ "shopify.checkout.general.skip_to_content" | t }}</a>
+
+      {%- liquid
+        section "announcement"
+        section "header"
+        render "dbtfy-menu-bar"
+        render "dbtfy-quick-compare", type: "page"
+        render "dbtfy-quick-compare", type: "markup"
+
+        unless request.page_type == "collection"
+          render "breadcrumbs"
+        endunless
+      -%}
+
+      <main id="mainContent" class="main-content fadeIn" role="main">
+        {%- if request.page_type == "captcha" or request.page_type == "policy" -%}
+          <div class="box">
+            <div class="wrapper">
+              <div class="grid">
+                <div class="grid__item large--eight-twelfths push--large--two-twelfths">
+                  {%- endif -%}
+
+                  {%- if template == 'index' -%}
+                    <div class="index-sections">
+                  {%- endif -%}
+
+                  {{ content_for_layout }}
+
+                  {%- if template == 'index' -%}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if request.page_type == "captcha" or request.page_type == "policy" -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      </main>
+
+      {%- liquid
+        render "dbtfy-recently-viewed"
+        section "dbtfy-instagram-feed"
+        section "footer"
+      -%}
+
+      {%- if settings.show_top_button -%}
+        <button type="button" class="btn-top stacked-on-top-of-content scroll-top btn btn--square btn-top-{{ settings.top_button_position | default: 'right' }} {% if settings.top_button_mobile %}small--hide{% endif %}">
+          <span class="{{ settings.icon }} icon-width" aria-hidden="true">keyboard_arrow_up</span>
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- if settings.newsletter_app == "klaviyo" and settings.klaviyo_app_public_key != blank and settings.klaviyo_app_list_id != blank -%}
+      {% # theme-check-disable %}
+      <script src="https://a.klaviyo.com/media/js/onsite/onsite.js" defer="defer"></script>
+      {% # theme-check-enable %}
+      <script>
+        var klaviyo = klaviyo || [];
+        klaviyo.init({
+          account: {{ settings.klaviyo_app_public_key | json }},
+          list: {{ settings.klaviyo_app_list_id | json }},
+          platform: "shopify"
+        });
+        klaviyo.enable("backinstock",{
+          trigger: {
+            product_page_text: "Notify Me When Available",
+            product_page_class: "btn",
+            product_page_text_align: "center",
+            product_page_margin: "0px",
+            replace_anchor: false
+          },
+          modal: {
+            headline: "{product_name}",
+            body_content: "Register to receive a notification when this item comes back in stock.",
+            email_field_label: "Email",
+            button_label: "Notify me when available",
+            subscription_success_label: "You're in! We'll let you know when it's back.",
+            footer_content: '',
+            additional_styles: "@import url('https://fonts.googleapis.com/css?family=Helvetica+Neue');",
+            drop_background_color: {{ settings.color_overlay | json }},
+            background_color: {{ settings.color_body_bg | json }},
+            text_color: {{ settings.color_body_text | json }},
+            button_text_color: {{ settings.color_button_text | json }},
+            button_background_color: {{ settings.color_primary | json }},
+            close_button_color: "#ccc",
+            error_background_color: "#fff",
+            error_text_color: {{ settings.color_errors | json }},
+            success_background_color: "#fff",
+            success_text_color: {{ settings.color_secondary | json }}
+          }
+        });
+      </script>
+    {%- endif -%}
+
+    <style>
+      .v-btn-wishlist-pdp {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.6rem !important;
+        width: 100% !important;
+        padding: 0.85rem 1.5rem !important;
+        border-radius: 12px !important;
+        background: rgba(7, 47, 35, 0.05) !important;
+        border: 1.5px solid rgba(7, 47, 35, 0.15) !important;
+        color: #072f23 !important;
+        font-weight: 700 !important;
+        font-size: 0.95rem !important;
+        cursor: pointer !important;
+        margin-top: 0.75rem !important;
+        transition: all 0.25s ease !important;
+      }
+
+      .v-btn-wishlist-pdp:hover,
+      .v-btn-wishlist-pdp.active,
+      .v-btn-wishlist-pdp.wl-active {
+        background: rgba(239, 68, 68, 0.1) !important;
+        border-color: #ef4444 !important;
+        color: #ef4444 !important;
+        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2) !important;
+      }
+
+      .v-btn-wishlist-pdp svg {
+        transition: transform 0.25s ease !important;
+      }
+
+      .v-btn-wishlist-pdp:hover svg {
+        transform: scale(1.15) !important;
+      }
+
+      .v-btn-wishlist.active svg path,
+      .v-btn-wishlist.wl-active svg path,
+      .v-btn-wishlist-pdp.active svg path,
+      .v-btn-wishlist-pdp.wl-active svg path {
+        fill: #ef4444 !important;
+        stroke: #ef4444 !important;
+      }
+
+      /* Universal Favorites Toast Notification */
+      .v-fav-toast {
+        position: fixed !important;
+        bottom: 2rem !important;
+        right: 2rem !important;
+        background: #0d1527 !important;
+        border: 1px solid #ef4444 !important;
+        color: #0d5df0 !important;
+        padding: 0.85rem 1.4rem !important;
+        border-radius: 14px !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(239, 68, 68, 0.3) !important;
+        z-index: 999999 !important;
+        font-size: 0.92rem !important;
+        font-weight: 600 !important;
+        opacity: 0 !important;
+        transform: translateY(20px) !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        pointer-events: none !important;
+      }
+
+      .v-fav-toast.show {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+    </style>
+
+    <script>
+      (function() {
+        function getWishlist() {
+          try {
+            return JSON.parse(localStorage.getItem('wishlist') || '[]');
+          } catch(e) {
+            return [];
+          }
+        }
+
+        function setWishlist(list) {
+          localStorage.setItem('wishlist', JSON.stringify(list));
+        }
+
+        function updateWishlistUI() {
+          const list = getWishlist();
+          document.querySelectorAll('.v-btn-wishlist, .wl-add, .v-btn-wishlist-pdp').forEach(btn => {
+            const handle = btn.getAttribute('data-product-handle') || btn.closest('[data-product-card], [data-product-handle]')?.getAttribute('data-product-handle');
+            if (!handle) return;
+            
+            const isWishlisted = list.includes(handle);
+            const textSpan = btn.querySelector('.wl-btn-text');
+
+            if (isWishlisted) {
+              btn.classList.add('wl-active', 'active');
+              if (textSpan) textSpan.textContent = 'Remove from Favorites';
+              const svgPath = btn.querySelector('path');
+              if (svgPath) {
+                svgPath.setAttribute('fill', '#ef4444');
+                svgPath.setAttribute('stroke', '#ef4444');
+              }
+            } else {
+              btn.classList.remove('wl-active', 'active');
+              if (textSpan) textSpan.textContent = 'Add to Favorites';
+              const svgPath = btn.querySelector('path');
+              if (svgPath) {
+                svgPath.setAttribute('fill', 'none');
+                svgPath.setAttribute('stroke', 'currentColor');
+              }
+            }
+          });
+
+          // Update count badges
+          document.querySelectorAll('.wl-count').forEach(el => {
+            el.textContent = list.length;
+            el.style.display = list.length > 0 ? 'inline-block' : 'none';
+          });
+        }
+
+        function toggleWishlist(handle, productTitle) {
+          let list = getWishlist();
+          const index = list.indexOf(handle);
+          let added = false;
+          
+          if (index > -1) {
+            list.splice(index, 1);
+            added = false;
+          } else {
+            list.push(handle);
+            added = true;
+          }
+          
+          setWishlist(list);
+          updateWishlistUI();
+
+          // Show Toast
+          const oldToast = document.querySelector('.v-fav-toast');
+          if (oldToast) oldToast.remove();
+
+          const toast = document.createElement('div');
+          toast.className = 'v-fav-toast';
+          toast.innerHTML = added 
+            ? `❤️ Added <strong>${productTitle || 'item'}</strong> to your Favorites!` 
+            : `💔 Removed <strong>${productTitle || 'item'}</strong> from your Favorites`;
+          document.body.appendChild(toast);
+          setTimeout(() => toast.classList.add('show'), 10);
+          setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+          }, 2500);
+        }
+
+        document.addEventListener('click', function(e) {
+          const btn = e.target.closest('.v-btn-wishlist, .wl-add, .v-btn-wishlist-pdp');
+          if (!btn) return;
+          
+          e.preventDefault();
+          e.stopPropagation();
+
+          const handle = btn.getAttribute('data-product-handle') || btn.closest('[data-product-card], [data-product-handle]')?.getAttribute('data-product-handle');
+          const title = btn.closest('[data-product-card]')?.querySelector('.v-card-title')?.textContent 
+                     || document.querySelector('h1.product-single__title, .page-title')?.textContent 
+                     || 'Product';
+
+          if (handle) {
+            toggleWishlist(handle, title.trim());
+          }
+        });
+
+        document.addEventListener('DOMContentLoaded', updateWishlistUI);
+        document.addEventListener('ajaxCart.afterCartLoad', updateWishlistUI);
+        window.addEventListener('load', updateWishlistUI);
+      })();
+    </script>
+  </body>
+</html>

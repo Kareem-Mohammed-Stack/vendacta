@@ -1,0 +1,319 @@
+{%- liquid
+  assign show_section = section.settings.show_section
+-%}
+
+<style>
+  /* -------------------------------------------------------------------------
+     WHY CUSTOMERS LOVE SHOPPING FROM VENDACTA - SECTION STYLES
+     ------------------------------------------------------------------------- */
+  .v-why-section {
+    position: relative !important;
+    width: 100% !important;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(228, 246, 226, 0.8) 0%, transparent 45%),
+      radial-gradient(circle at 90% 80%, rgba(228, 246, 226, 0.6) 0%, transparent 50%),
+      linear-gradient(180deg, #f6fbf6 0%, #ffffff 50%, #f6fbf6 100%) !important;
+    padding: 6rem 0 !important;
+    overflow: hidden !important;
+    color: #072f23 !important;
+    border-bottom: 1px solid rgba(7, 47, 35, 0.08) !important;
+  }
+
+  .v-why-container {
+    max-width: 1320px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  /* Header Section */
+  .v-why-header {
+    text-align: center !important;
+    max-width: 760px !important;
+    margin: 0 auto 4rem auto !important;
+  }
+
+  .v-why-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    padding: 0.45rem 1.2rem !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(7, 47, 35, 0.1) !important;
+    border-radius: 9999px !important;
+    font-size: 0.85rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: #072f23 !important;
+    margin-bottom: 1.25rem !important;
+    box-shadow: 0 4px 15px rgba(7, 47, 35, 0.08) !important;
+  }
+
+  .v-why-title {
+    font-size: 3rem !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.03em !important;
+    color: #072f23 !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .v-why-title .gradient-text {
+    background: linear-gradient(135deg, #072f23 0%, #136b4f 50%, #072f23 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  .v-why-subtitle {
+    font-size: 1.15rem !important;
+    line-height: 1.7 !important;
+    color: rgba(7, 47, 35, 0.8) !important;
+    margin: 0 !important;
+  }
+
+  /* 4-Card Grid */
+  .v-why-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 1.75rem !important;
+    margin-bottom: 4rem !important;
+  }
+
+  .v-why-card {
+    background: #ffffff !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(7, 47, 35, 0.08) !important;
+    border-radius: 28px !important;
+    padding: 2.25rem 1.75rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    position: relative !important;
+    overflow: hidden !important;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 15px 40px rgba(7, 47, 35, 0.05) !important;
+  }
+
+  .v-why-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #072f23 0%, #136b4f 100%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .v-why-card:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    background: #ffffff !important;
+    border-color: rgba(7, 47, 35, 0.15) !important;
+    box-shadow: 0 20px 45px rgba(7, 47, 35, 0.1), 0 0 30px rgba(228, 246, 226, 0.5) !important;
+  }
+
+  .v-why-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Card Icon Box */
+  .v-card-icon-box {
+    width: 60px !important;
+    height: 60px !important;
+    border-radius: 20px !important;
+    background: #f6fbf6 !important;
+    border: 1px solid rgba(7, 47, 35, 0.05) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-bottom: 1.5rem !important;
+    color: #072f23 !important;
+    box-shadow: 0 8px 25px rgba(7, 47, 35, 0.05) !important;
+    transition: transform 0.35s ease !important;
+  }
+
+  .v-why-card:hover .v-card-icon-box {
+    transform: scale(1.1) rotate(4deg) !important;
+    background: #072f23 !important;
+    color: #ffffff !important;
+  }
+
+  .v-card-icon-box svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  /* Card Content */
+  .v-card-tag {
+    font-size: 0.75rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #136b4f !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .v-card-title {
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+    color: #072f23 !important;
+    margin-bottom: 0.85rem !important;
+    line-height: 1.35 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+  }
+
+  .v-card-text {
+    font-size: 0.98rem !important;
+    line-height: 1.65 !important;
+    color: rgba(7, 47, 35, 0.8) !important;
+    margin: 0 !important;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 1024px) {
+    .v-why-section {
+      padding: 4rem 0 !important;
+    }
+    .v-why-container {
+      padding: 0 1rem !important;
+    }
+    .v-why-header {
+      margin: 0 auto 2.5rem auto !important;
+    }
+    .v-why-title {
+      font-size: 1.85rem !important;
+      margin-bottom: 1rem !important;
+    }
+    .v-why-subtitle {
+      font-size: 0.95rem !important;
+      line-height: 1.6 !important;
+    }
+    .v-why-grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      overflow: visible !important;
+      padding: 0 !important;
+      gap: 1rem !important;
+      margin-bottom: 1rem !important;
+    }
+    .v-why-card {
+      flex: none !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      height: auto !important;
+      border-radius: 20px !important;
+      padding: 1.75rem 1.35rem !important;
+    }
+    @media (min-width: 600px) {
+      .v-why-grid {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+    .v-card-title {
+      font-size: 1.2rem !important;
+    }
+    .v-card-text {
+      font-size: 0.92rem !important;
+      line-height: 1.55 !important;
+    }
+  }
+</style>
+
+<section class="v-why-section" id="why-us">
+  <div class="v-why-container">
+    <!-- HEADER -->
+    <div class="v-why-header">
+      <div class="v-why-badge">
+        <span>✦ THE VENDACTA DIFFERENCE</span>
+      </div>
+
+      <h2 class="v-why-title">
+        Why Customers <span class="gradient-text">Love Shopping from Vendacta.</span>
+      </h2>
+
+      <p class="v-why-subtitle">
+        We combine curated modern design, quality craftsmanship, and dedicated customer support to deliver an exceptional shopping experience.
+      </p>
+    </div>
+
+    <!-- 4 VALUE CARDS -->
+    <div class="v-why-grid">
+      <!-- Card 1: Tracked Shipping -->
+      <div class="v-why-card">
+        <div class="v-card-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+        </div>
+        <div class="v-card-tag">TRACKED SHIPPING</div>
+        <h3 class="v-card-title">Tracked & Reliable Shipping</h3>
+        <p class="v-card-text">
+          Shipping takes around 14 business days. All orders include tracked shipping.
+        </p>
+      </div>
+
+      <!-- Card 2: Quality & Design -->
+      <div class="v-why-card">
+        <div class="v-card-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <div class="v-card-tag">QUALITY CHECKED</div>
+        <h3 class="v-card-title">Premium Quality & Design</h3>
+        <p class="v-card-text">
+          Every item in our collection is carefully inspected to meet high standards of durability, aesthetics, and everyday performance.
+        </p>
+      </div>
+
+      <!-- Card 3: Secure Checkout -->
+      <div class="v-why-card">
+        <div class="v-card-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <div class="v-card-tag">ENCRYPTED & SAFE</div>
+        <h3 class="v-card-title">100% Secure Checkout</h3>
+        <p class="v-card-text">
+          Shop with complete peace of mind. All payment transactions are encrypted with industry-standard 256-bit SSL protection.
+        </p>
+      </div>
+
+      <!-- Card 4: Customer Care -->
+      <div class="v-why-card">
+        <div class="v-card-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </div>
+        <div class="v-card-tag">HERE FOR YOU</div>
+        <h3 class="v-card-title">Dedicated Customer Care</h3>
+        <p class="v-card-text">
+          Have questions about your order or need product recommendations? Our friendly support team is always here to assist you.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Why Choose Vendacta",
+    "class": "why-us-section",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_section",
+        "label": "Show section",
+        "default": true
+      }
+    ],
+    "presets": [
+      {
+        "name": "Why Choose Vendacta",
+        "category": "Store Information"
+      }
+    ]
+  }
+{% endschema %}

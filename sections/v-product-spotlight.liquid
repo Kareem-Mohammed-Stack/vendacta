@@ -1,0 +1,375 @@
+<style>
+  .v-spotlight-section {
+    padding: 6rem 1rem;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  
+  .v-spotlight-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  
+  @media screen and (min-width: 900px) {
+    .v-spotlight-container {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+    
+    .v-spotlight-image-col {
+      order: 1; /* Keep image on left or let user choose later */
+    }
+    
+    .v-spotlight-content {
+      order: 2;
+    }
+  }
+
+  .v-spotlight-image-col {
+    position: relative;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(7, 47, 35, 0.15);
+    font-size: 0;
+    line-height: 0;
+  }
+  
+  .v-spotlight-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 24px;
+    transition: transform 0.5s ease;
+  }
+
+  .v-spotlight-image-col:hover .v-spotlight-img {
+    transform: scale(1.02);
+  }
+
+  .v-spotlight-content {
+    color: #072f23;
+  }
+
+  .v-spotlight-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #e9f5ed;
+    color: #136b4f;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  .v-spotlight-title {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.02em;
+  }
+  
+  @media screen and (max-width: 899px) {
+    .v-spotlight-section {
+      padding: 3rem 1rem;
+    }
+    .v-spotlight-container {
+      gap: 2rem;
+    }
+    .v-spotlight-badge {
+      padding: 0.4rem 0.95rem;
+      font-size: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .v-spotlight-title {
+      font-size: 1.85rem;
+    }
+    .v-spotlight-price {
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .v-spotlight-features {
+      margin: 0 0 2rem 0;
+      gap: 1.15rem;
+    }
+    .v-spotlight-feature-text strong {
+      font-size: 1rem;
+    }
+    .v-spotlight-feature-text p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .v-spotlight-cta {
+      width: 100%;
+      max-width: 320px;
+      padding: 0.85rem 1.5rem;
+      font-size: 0.95rem;
+      margin: 0 auto;
+    }
+    .v-spotlight-content {
+      text-align: center;
+    }
+    .v-spotlight-feature {
+      text-align: left;
+    }
+  }
+
+  .v-spotlight-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #136b4f;
+    margin-bottom: 2.5rem;
+    display: block;
+  }
+
+  .v-spotlight-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 3rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .v-spotlight-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .v-spotlight-icon {
+    width: 32px;
+    height: 32px;
+    background: #136b4f;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    box-shadow: 0 4px 10px rgba(19, 107, 79, 0.3);
+  }
+  
+  .v-spotlight-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .v-spotlight-feature-text {
+    flex-grow: 1;
+  }
+
+  .v-spotlight-feature-text strong {
+    color: #072f23;
+    font-weight: 800;
+    font-size: 1.15rem;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  
+  .v-spotlight-feature-text p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  .v-spotlight-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #072f23;
+    color: #ffffff;
+    padding: 1.1rem 3rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 20px rgba(7, 47, 35, 0.25);
+  }
+
+  .v-spotlight-cta:hover {
+    transform: translateY(-3px);
+    background: #136b4f;
+    color: #ffffff;
+    box-shadow: 0 12px 30px rgba(7, 47, 35, 0.35);
+  }
+  
+  .v-spotlight-cta:active {
+    transform: translateY(0);
+  }
+</style>
+
+{%- assign spotlight_product = all_products[section.settings.product] -%}
+
+{%- liquid 
+  if spotlight_product != blank
+    assign title = spotlight_product.title
+    assign price = spotlight_product.price | money
+    assign link = spotlight_product.url
+    assign image = spotlight_product.featured_image
+  else
+    assign fallback_product = collections['all'].products[3] | default: collections['all'].products.first
+    assign title = fallback_product.title | default: section.settings.fallback_title
+    assign price = fallback_product.price | money
+    if price == blank or price == '0.00'
+      assign price = section.settings.fallback_price
+    endif
+    assign link = fallback_product.url | default: '/collections/all'
+    assign image = fallback_product.featured_image
+  endif
+-%}
+
+<div class="v-spotlight-section">
+  <div class="v-spotlight-container">
+    
+    <!-- Image Column -->
+    <div class="v-spotlight-image-col">
+      {%- if section.settings.custom_image != blank -%}
+        <img src="{{ section.settings.custom_image | image_url: width: 1000 }}" width="{{ section.settings.custom_image.width }}" height="{{ section.settings.custom_image.height }}" alt="{{ title }}" class="v-spotlight-img" loading="lazy">
+      {%- elsif image != blank -%}
+        <img src="{{ image | image_url: width: 1000 }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ title }}" class="v-spotlight-img" loading="lazy">
+      {%- else -%}
+        <!-- Fallback to our generated cosmetic placeholder -->
+        <img src="{{ 'v-cosmetic-placeholder.jpg' | asset_url }}" width="1000" height="1000" alt="Featured Cosmetic Product" class="v-spotlight-img" loading="lazy">
+      {%- endif -%}
+    </div>
+
+    <!-- Content Column -->
+    <div class="v-spotlight-content">
+      {%- if section.settings.badge_text != blank -%}
+        <div class="v-spotlight-badge">{{ section.settings.badge_text }}</div>
+      {%- endif -%}
+      
+      <h2 class="v-spotlight-title">{{ title }}</h2>
+      <span class="v-spotlight-price">{{ price }}</span>
+      
+      <ul class="v-spotlight-features">
+        {%- for block in section.blocks -%}
+          <li class="v-spotlight-feature" {{ block.shopify_attributes }}>
+            <div class="v-spotlight-icon">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="v-spotlight-feature-text">
+              <strong>{{ block.settings.title }}</strong>
+              <p>{{ block.settings.text }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      
+      <a href="{{ link }}" class="v-spotlight-cta">{{ section.settings.button_text }}</a>
+    </div>
+    
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Spotlight",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Select Product to Feature",
+      "info": "Leave blank to use placeholder data below."
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "Best Seller"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "header",
+      "content": "Placeholder / Override Details"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_image",
+      "label": "Custom Image (Overrides product image)"
+    },
+    {
+      "type": "text",
+      "id": "fallback_title",
+      "label": "Fallback Title",
+      "default": "Radiance Boost Vitamin C Serum"
+    },
+    {
+      "type": "text",
+      "id": "fallback_price",
+      "label": "Fallback Price",
+      "default": "$45.00"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Benefit / Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Headline",
+          "default": "Deep Hydration"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Infused with hyaluronic acid to lock in moisture and leave your skin glowing all day."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Spotlight",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Visible Radiance",
+            "text": "Packed with powerful Vitamin C to brighten your complexion and even out skin tone instantly."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Deep Hydration",
+            "text": "Hyaluronic acid draws moisture deep into the skin, plumping fine lines and leaving a dewy finish."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "100% Vegan & Cruelty-Free",
+            "text": "Formulated ethically with plant-based botanical extracts and absolutely zero animal testing."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

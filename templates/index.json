@@ -1,0 +1,338 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "title": "",
+            "overlay": false,
+            "product": "",
+            "image_position": "center center",
+            "image_position_mobile": "center center",
+            "slide_link": "",
+            "video": "",
+            "heading_text": "Intelligent Hardware Designed to Elevate Everyday Living",
+            "text": "<p>Discover high-performance ambient lighting, smart acoustics, and wellness tech engineered for peak reliability, sleek modern aesthetics, and daily ease.</p>",
+            "text_position": "align-center",
+            "text_position_mobile": "align-center",
+            "text_alignment": "text-center",
+            "text_alignment_mobile": "text-center",
+            "enable_custom_fonts": false,
+            "slideshow_family": "poppins_n4",
+            "button_label": "Shop Best Sellers",
+            "button_link": "shopify://collections/all",
+            "button_style": "btn--primary",
+            "button_label_2": "Learn more",
+            "button_link_2": "shopify://collections/all",
+            "button_style_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide-1"
+      ],
+      "settings": {
+        "show_on_desktop": true,
+        "show_on_mobile": true,
+        "section_height": "xlarge",
+        "section_height_mobile": "xlarge",
+        "arrows": true,
+        "dots": true,
+        "autoplay": true,
+        "autoplayspeed": 5
+      }
+    },
+    "ss_slider_16_aknFHx": {
+      "type": "ss-slider-16",
+      "blocks": {
+        "slide_xrm88L": {
+          "type": "slide",
+          "settings": {
+            "title": "Electronics",
+            "text": "<p>Smart acoustics &amp; high-performance gear engineered for everyday living.</p>",
+            "url": "shopify://collections/electronics"
+          }
+        },
+        "slide_aJiq4t": {
+          "type": "slide",
+          "settings": {
+            "title": "Accessories",
+            "text": "<p>Curated daily essentials that elevate your setup and on-the-go routine.</p>",
+            "url": "shopify://collections/accessory"
+          }
+        },
+        "slide_wxmj79": {
+          "type": "slide",
+          "settings": {
+            "title": "Fashion & Clothes",
+            "text": "<p>Modern everyday apparel with clean silhouettes and premium comfort.</p>",
+            "url": "shopify://collections/fashion-clothes"
+          }
+        },
+        "slide_JF9hnP": {
+          "type": "slide",
+          "settings": {
+            "title": "Best Sellers",
+            "text": "<p>Our most-loved smart living picks — trusted, stylish, and ready to ship.</p>",
+            "url": "shopify://collections/all"
+          }
+        },
+        "slide_McB3MK": {
+          "type": "slide",
+          "settings": {
+            "title": "New Arrivals",
+            "text": "<p>Fresh drops across lighting, wellness tech, and lifestyle hardware.</p>",
+            "url": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "slide_xrm88L",
+        "slide_aJiq4t",
+        "slide_wxmj79",
+        "slide_JF9hnP",
+        "slide_McB3MK"
+      ],
+      "disabled": true,
+      "name": "SS - Slider #16",
+      "settings": {
+        "content_height": 600,
+        "content_height_mobile": 560,
+        "image_radius": 20,
+        "title_custom": false,
+        "title_font": "josefin_sans_n4",
+        "title_size": 48,
+        "title_size_mobile": 32,
+        "title_advanced": false,
+        "title_height": 130,
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 14,
+        "text_size_mobile": 14,
+        "text_advanced": false,
+        "text_height": 150,
+        "text_mt": 10,
+        "text_mt_mobile": 10,
+        "button_text": "Shop collection",
+        "new_tab": false,
+        "button_style": "non_outline",
+        "button_custom": false,
+        "button_font": "josefin_sans_n4",
+        "button_size": 14,
+        "button_size_mobile": 14,
+        "button_advanced": false,
+        "button_height": 100,
+        "button_padding_horizontal": 24,
+        "button_padding_horizontal_mobile": 24,
+        "button_padding_vertical": 16,
+        "button_padding_vertical_mobile": 16,
+        "button_radius": 100,
+        "button_border_thickness": 1,
+        "button_mt": 20,
+        "button_mt_mobile": 20,
+        "arrow_size": 50,
+        "arrow_size_mobile": 50,
+        "arrow_icon_size": 10,
+        "arrow_icon_size_mobile": 10,
+        "arrow_radius": 6,
+        "arrow_border_thickness": 1,
+        "arrow_hover_effect": "color",
+        "title_color": "#ffffff",
+        "text_color": "#ffffff",
+        "overlay_color": "#072f23",
+        "overlay_opacity": 35,
+        "button_color": "#072f23",
+        "button_hover_color": "#ffffff",
+        "button_bg_color": "#e4f6e2",
+        "button_bg_hover_color": "#072f23",
+        "button_border_color": "#e4f6e2",
+        "button_border_hover_color": "#072f23",
+        "arrow_color": "#072f23",
+        "arrow_hover_color": "#ffffff",
+        "arrow_bg_color": "#ffffff",
+        "arrow_bg_hover_color": "#072f23",
+        "arrow_border_color": "#072f23",
+        "arrow_border_hover_color": "#072f23",
+        "background_style": "solid",
+        "background_color": "#f6fbf6",
+        "background_gradient": "linear-gradient(180deg, #FFFFFF 0%, #F2F2F2 100%)",
+        "border_color": "#072f23",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 36,
+        "padding_bottom": 60,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1.5,
+        "width": "full",
+        "content_width": 1200,
+        "border_thickness": 0,
+        "section_radius": 0,
+        "lazy": true
+      }
+    },
+    "product_spotlight": {
+      "type": "featured-product",
+      "settings": {
+        "show_on_desktop": true,
+        "show_on_mobile": true,
+        "featured_product": "vendacta-led-desk-lamp",
+        "section_style": "section-blank",
+        "show_product_vendor": false,
+        "show_product_type": false,
+        "show_product_sku": false,
+        "product_title_large": true,
+        "show_product_tags": false,
+        "show_sharing_icons": false,
+        "show_product_collections": false,
+        "show_full_details": true,
+        "product_title_position_mobile": "below",
+        "enable_fading_effect": false,
+        "enable_image_zoom_on_icon_click": false,
+        "image_display_type": "image_zoom",
+        "enable_video_looping": true,
+        "media_layout": "thumbnails",
+        "image_size": "medium",
+        "enable_arrows": true,
+        "thumbnails_position": "bottom_center",
+        "quantity_enabled": true,
+        "product_selector": "radio",
+        "show_product_description": true,
+        "description_full": true,
+        "dbtfy_product_description_position": "under_addtocart",
+        "description_style": "section-blank",
+        "text_alignment": "text-left",
+        "text_alignment_mobile": "small--text-left"
+      }
+    },
+    "best_sellers": {
+      "type": "v-category-products",
+      "settings": {
+        "title": "Best Sellers",
+        "collection": "all",
+        "limit": 4,
+        "offset": 0,
+        "desktop_columns": "4"
+      }
+    },
+    "trust_bar": {
+      "type": "guarantee",
+      "disabled": true,
+      "settings": {
+        "show_guarantee": true,
+        "guarantee_size": "xl",
+        "section_style": "section-border"
+      }
+    },
+    "quotes_P7cFh9": {
+      "type": "quotes",
+      "blocks": {
+        "quote_iRUMz4": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "icon": "format_quote",
+            "quote": "<p>Build quality feels premium and shipping was faster than expected. The ambient lighting completely changed the vibe of my desk setup.</p>",
+            "author": "Andrea M.",
+            "text_alignment": "text-left",
+            "text_alignment_mobile": "text-left"
+          }
+        },
+        "quote_hBxXRU": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "icon": "format_quote",
+            "quote": "<p>I ordered the smart accessories bundle and everything arrived perfectly packed. Clean design, solid performance — already recommending Vendacta to friends.</p>",
+            "author": "Bob T.",
+            "text_alignment": "text-left",
+            "text_alignment_mobile": "text-left"
+          }
+        },
+        "quote_xGbbnV": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "icon": "format_quote",
+            "quote": "<p>Finally found lifestyle tech that looks as good as it works. Customer support was quick and the product exceeded what I saw online.</p>",
+            "author": "Martin H.",
+            "text_alignment": "text-left",
+            "text_alignment_mobile": "text-left"
+          }
+        },
+        "quote_extra1": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "icon": "format_quote",
+            "quote": "<p>The fashion pieces fit beautifully and feel elevated for everyday wear. I’ve already placed a second order for more essentials.</p>",
+            "author": "Sofia R.",
+            "text_alignment": "text-left",
+            "text_alignment_mobile": "text-left"
+          }
+        },
+        "quote_extra2": {
+          "type": "quote",
+          "settings": {
+            "title": "",
+            "icon": "format_quote",
+            "quote": "<p>Premium packaging, thoughtful details, and products that actually last. Vendacta has become my go-to for smart living upgrades.</p>",
+            "author": "James K.",
+            "text_alignment": "text-left",
+            "text_alignment_mobile": "text-left"
+          }
+        }
+      },
+      "block_order": [
+        "quote_iRUMz4",
+        "quote_hBxXRU",
+        "quote_xGbbnV",
+        "quote_extra1",
+        "quote_extra2"
+      ],
+      "name": "t:sections.quotes.presets.name",
+      "settings": {
+        "show_on_desktop": true,
+        "show_on_mobile": true,
+        "title": "Don't Just Take Our Word For It!",
+        "subtitle": "Hear from your returning customers!",
+        "section_style": "section-blank",
+        "quote_width": "60",
+        "arrows": false,
+        "dots": false,
+        "autoplay": true,
+        "autoplayspeed": 5
+      }
+    },
+    "faq": {
+      "type": "v-faq",
+      "settings": {
+        "show_section": true,
+        "badge": "FREQUENTLY ASKED QUESTIONS",
+        "title": "Got Questions? We Have Answers.",
+        "subtitle": "Everything you need to know about our products, shipping, returns, and satisfaction guarantees."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ss_slider_16_aknFHx",
+    "product_spotlight",
+    "best_sellers",
+    "trust_bar",
+    "quotes_P7cFh9",
+    "faq"
+  ]
+}

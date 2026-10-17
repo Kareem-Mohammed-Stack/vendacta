@@ -1,0 +1,228 @@
+<style>
+  .v-mission-section {
+    padding: 0;
+    background: #f6fbf6;
+    overflow: hidden;
+  }
+
+  .v-mission-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .v-mission-image-col {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .v-mission-image-col img, 
+  .v-mission-image-col svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .v-mission-text-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #072f23;
+    color: #ffffff;
+  }
+
+  .v-mission-subtitle {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #e4f6e2;
+  }
+
+  .v-mission-title {
+    font-weight: 800;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  .v-mission-text {
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .v-mission-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #072f23;
+    font-weight: 800;
+    text-decoration: none;
+    border-radius: 9999px;
+    transition: background 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  }
+
+  .v-mission-btn:hover {
+    background: #f6fbf6;
+    transform: translateY(-2px);
+  }
+
+  /* Desktop Styles (>= 1024px) */
+  @media screen and (min-width: 1024px) {
+    .v-mission-wrapper {
+      flex-direction: row;
+      min-height: 520px;
+    }
+    .v-mission-wrapper.v-mission-reverse {
+      flex-direction: row-reverse;
+    }
+    .v-mission-image-col {
+      flex: 1 1 50%;
+      min-height: 520px;
+    }
+    .v-mission-text-col {
+      flex: 1 1 50%;
+      padding: 6rem 5%;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .v-mission-subtitle {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .v-mission-title {
+      font-size: 2.5rem;
+      margin: 0 0 1.5rem 0;
+    }
+    .v-mission-text {
+      font-size: 1.15rem;
+      margin: 0 0 2.5rem 0;
+      max-width: 600px;
+    }
+    .v-mission-btn {
+      padding: 1rem 2.5rem;
+      font-size: 1rem;
+    }
+  }
+
+  /* Mobile Styles (< 1024px) */
+  @media screen and (max-width: 1023px) {
+    .v-mission-image-col {
+      height: 280px;
+      min-height: 280px;
+    }
+    .v-mission-text-col {
+      padding: 3rem 1.25rem;
+      align-items: center !important;
+      text-align: center !important;
+    }
+    .v-mission-subtitle {
+      font-size: 0.78rem !important;
+      letter-spacing: 0.12em !important;
+      margin-bottom: 0.75rem !important;
+    }
+    .v-mission-title {
+      font-size: 1.75rem !important;
+      line-height: 1.25 !important;
+      margin: 0 0 1rem 0 !important;
+    }
+    .v-mission-text {
+      font-size: 0.95rem !important;
+      line-height: 1.6 !important;
+      margin: 0 0 1.75rem 0 !important;
+      max-width: 480px !important;
+    }
+    .v-mission-btn {
+      width: 100% !important;
+      max-width: 260px !important;
+      padding: 0.85rem 1.5rem !important;
+      font-size: 0.95rem !important;
+    }
+  }
+</style>
+
+<div class="v-mission-section">
+  <div class="v-mission-wrapper {% if section.settings.image_position == 'right' %}v-mission-reverse{% endif %}">
+    
+    <div class="v-mission-image-col">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 1200 }}" alt="{{ section.settings.title | escape }}" loading="lazy">
+      {%- else -%}
+        <img src="{{ 'nexus_speaker_1786960001143.png' | asset_url }}" alt="{{ section.settings.title | escape }}" loading="lazy" style="background-color: #ffffff;">
+      {%- endif -%}
+    </div>
+    
+    <div class="v-mission-text-col">
+      <div class="v-mission-subtitle">{{ section.settings.subtitle }}</div>
+      <h2 class="v-mission-title">{{ section.settings.title }}</h2>
+      <div class="v-mission-text">
+        <p>{{ section.settings.text }}</p>
+      </div>
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a href="{{ section.settings.button_link }}" class="v-mission-btn">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+    
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Mission Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Position on Desktop",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "OUR MISSION"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Technology Built for Everyone."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "We believe in creating high-quality, sustainable tech accessories that don't compromise on performance. For every item purchased, a portion goes to empowering digital literacy programs worldwide."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link",
+      "default": "/"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mission Banner"
+    }
+  ]
+}
+{% endschema %}

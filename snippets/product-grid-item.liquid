@@ -1,0 +1,111 @@
+{%- liquid
+  if emptyState
+    assign product_link = '/admin/products'
+    assign title = 'Nexus Apex Horizon ANC Headphones'
+    assign compare_at_price = 5100
+    assign price = 3210
+  else
+    assign product_link = product.url | within: collection
+    assign title = product.title
+
+    assign compare_at_price = product.compare_at_price
+    assign price = product.price
+  endif
+
+  if compare_at_price > price
+    assign on_sale = true
+    assign savings = compare_at_price | minus: price
+    assign discount_pct = savings | times: 100.0 | divided_by: compare_at_price | round
+  else
+    assign on_sale = false
+    assign discount_pct = 0
+  endif
+
+  if product.available or emptyState
+    assign sold_out = false
+  else
+    assign sold_out = true
+  endif
+
+  assign has_multiple_options = false
+  if product.variants.size > 1
+    assign has_multiple_options = true
+  endif
+-%}
+
+<div class="grid__item grid-product flex {{ grid_item_width }}{% if sold_out %} is-sold-out{% endif %}{% if emptyState %} empty-state{% endif %} grid-view" data-product-card data-product-handle="{{ product.handle }}" data-product-id="{{ product.id }}">
+  <article class="v-product-card{% if sold_out %} v-product-card--sold-out{% endif %}">
+    <div class="v-card-media">
+      <div class="v-card-top-bar">
+        {%- if sold_out -%}
+          <span class="v-badge-sale v-badge-sale--muted">Sold out</span>
+        {%- elsif on_sale or emptyState -%}
+          <span class="v-badge-sale">
+            {%- if discount_pct > 0 -%}
+              −{{ discount_pct }}%
+            {%- else -%}
+              Sale
+            {%- endif -%}
+          </span>
+        {%- else -%}
+          <span class="v-card-top-spacer" aria-hidden="true"></span>
+        {%- endif -%}
+
+        <button type="button" class="v-btn-wishlist wl-add" data-product-handle="{{ product.handle }}" aria-label="Add to favorites" title="Add to favorites">
+          <svg class="v-wishlist-heart-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <a href="{{ product_link }}" class="v-card-img-box" tabindex="-1" aria-hidden="true">
+        {%- assign media = product.media.first -%}
+        {%- if emptyState -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- elsif media != blank -%}
+          <img src="{{ media.preview_image | image_url: width: 720 }}"
+               width="{{ media.preview_image.width }}"
+               height="{{ media.preview_image.height }}"
+               alt="{{ media.preview_image.alt | default: title | escape }}"
+               loading="lazy">
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </a>
+    </div>
+
+    <div class="v-card-content-box">
+      <div class="v-card-meta">
+        <a href="{{ product_link }}" class="v-card-title-link">
+          <h3 class="v-card-title">{{ title }}</h3>
+        </a>
+
+        <div class="v-card-price-box">
+          <span class="v-price-now-bold">{{ price | money }}</span>
+          {%- if on_sale or emptyState -%}
+            <span class="v-price-was">{{ compare_at_price | money }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="v-card-action-box">
+        {%- if sold_out -%}
+          <button class="v-btn-buy-now" type="button" disabled>
+            <span>Sold out</span>
+          </button>
+        {%- elsif has_multiple_options -%}
+          <a href="{{ product_link }}" class="v-btn-choose-options">
+            <span>View options</span>
+          </a>
+        {%- else -%}
+          <form method="post" action="{{ routes.cart_add_url }}" class="v-card-atc-form">
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <button type="submit" class="v-btn-buy-now">
+              <span>Add to cart</span>
+            </button>
+          </form>
+        {%- endif -%}
+      </div>
+    </div>
+  </article>
+</div>

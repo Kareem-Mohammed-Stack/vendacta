@@ -1,0 +1,563 @@
+{%- liquid
+  assign show_desktop = section.settings.show_on_desktop
+  assign show_mobile = section.settings.show_on_mobile
+  assign first_block = section.blocks.first
+
+  assign catalog_link = routes.all_products_collection_url | default: '/collections/all'
+  if first_block.settings.button_link != blank
+    assign catalog_link = first_block.settings.button_link
+  elsif first_block.settings.slide_link != blank
+    assign catalog_link = first_block.settings.slide_link
+  endif
+
+  assign hero_img_desktop = 'banner.jpeg' | asset_url
+  if first_block.settings.image != blank
+    assign hero_img_desktop = first_block.settings.image | image_url: width: 2400
+  endif
+
+  assign hero_img_mobile = 'vendacta_mobile_hero_banner.jpg' | asset_url
+  if first_block.settings.image_mobile != blank
+    assign hero_img_mobile = first_block.settings.image_mobile | image_url: width: 1200
+  endif
+-%}
+
+<style>
+  .v-hero-banner-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: #072f23;
+    display: block;
+    line-height: 0;
+  }
+
+  {%- unless show_desktop -%}
+    @media screen and (min-width: 768px) {
+      #section-{{ section.id }} {
+        display: none !important;
+      }
+    }
+  {%- endunless -%}
+
+  {%- unless show_mobile -%}
+    @media screen and (max-width: 767px) {
+      #section-{{ section.id }} {
+        display: none !important;
+      }
+    }
+  {%- endunless -%}
+
+  .v-hero-banner-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .v-hero-banner-picture {
+    display: block;
+    width: 100%;
+    line-height: 0;
+  }
+
+  .v-hero-banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
+  }
+
+  .v-hero-banner-link:hover .v-hero-banner-img {
+    transform: scale(1.008);
+    filter: brightness(1.02);
+  }
+
+  .v-hero-banner-link:active .v-hero-banner-img {
+    transform: scale(0.996);
+  }
+
+  @media screen and (max-width: 767px) {
+    .v-hero-banner-wrapper {
+      min-height: 520px;
+    }
+    .v-hero-banner-img {
+      min-height: 520px;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+</style>
+
+<div id="section-{{ section.id }}" class="v-hero-banner-wrapper" data-section-id="{{ section.id }}" data-section-type="hero-section">
+  <a href="{{ catalog_link }}" class="v-hero-banner-link" aria-label="Explore Catalog">
+    <picture class="v-hero-banner-picture">
+      <source media="(max-width: 767px)" srcset="{{ hero_img_mobile }}">
+      <img
+        src="{{ hero_img_desktop }}"
+        alt="Vendacta - Intelligent Hardware Designed to Elevate Everyday Living"
+        class="v-hero-banner-img"
+        width="1920"
+        height="1080"
+        loading="eager"
+        fetchpriority="high"
+      >
+    </picture>
+  </a>
+</div>
+
+{% schema %}
+  {
+    "name": "t:sections.hero.name",
+    "class": "hero-section",
+    "max_blocks": 4,
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_on_desktop",
+        "label": "t:sections.hero.settings.show_on_desktop.label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_on_mobile",
+        "label": "t:sections.hero.settings.show_on_mobile.label",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "section_height",
+        "label": "t:sections.hero.settings.section_height.label",
+        "default": "xlarge",
+        "options": [
+          {
+            "label": "t:sections.hero.settings.section_height.options__1.label",
+            "value": "xsmall"
+          },
+          {
+            "label": "t:sections.hero.settings.section_height.options__2.label",
+            "value": "small"
+          },
+          {
+            "label": "t:sections.hero.settings.section_height.options__3.label",
+            "value": "medium"
+          },
+          {
+            "label": "t:sections.hero.settings.section_height.options__4.label",
+            "value": "large"
+          },
+          {
+            "label": "t:sections.hero.settings.section_height.options__5.label",
+            "value": "xlarge"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "section_height_mobile",
+        "label": "t:sections.hero.settings.section_height_mobile.label",
+        "default": "xlarge",
+        "options": [
+          {
+            "label": "t:sections.hero.settings.section_height_mobile.options__1.label",
+            "value": "xsmall"
+          },
+          {
+            "label": "t:sections.hero.settings.section_height_mobile.options__2.label",
+            "value": "small"
+          },
+          {
+            "label": "t:sections.hero.settings.section_height_mobile.options__3.label",
+            "value": "medium"
+          },
+          {
+            "label": "t:sections.hero.settings.section_height_mobile.options__4.label",
+            "value": "large"
+          },
+          {
+            "label": "t:sections.hero.settings.section_height_mobile.options__5.label",
+            "value": "xlarge"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "t:sections.hero.settings.header__1.content"
+      },
+      {
+        "type": "checkbox",
+        "id": "arrows",
+        "label": "t:sections.hero.settings.arrows.label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "dots",
+        "label": "t:sections.hero.settings.dots.label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "autoplay",
+        "label": "t:sections.hero.settings.autoplay.label",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "autoplayspeed",
+        "label": "t:sections.hero.settings.autoplayspeed.label",
+        "min": 3,
+        "max": 10,
+        "step": 1,
+        "unit": "s",
+        "default": 8
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "t:sections.hero.blocks.slide.name",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "t:sections.hero.blocks.slide.settings.title.label",
+            "info": "t:sections.hero.blocks.slide.settings.title.info"
+          },
+          {
+            "type": "header",
+            "content": "t:sections.hero.blocks.slide.settings.header__1.content",
+            "info": "t:sections.hero.blocks.slide.settings.header__1.info"
+          },
+          {
+            "type": "checkbox",
+            "id": "overlay",
+            "label": "t:sections.hero.blocks.slide.settings.overlay.label",
+            "default": true
+          },
+          {
+            "type": "product",
+            "id": "product",
+            "label": "Hero Product (Overrides Image)"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "t:sections.hero.blocks.slide.settings.image.label",
+            "info": "t:sections.hero.blocks.slide.settings.image.info"
+          },
+          {
+            "type": "image_picker",
+            "id": "image_mobile",
+            "label": "t:sections.hero.blocks.slide.settings.image_mobile.label",
+            "info": "t:sections.hero.blocks.slide.settings.image_mobile.info"
+          },
+          {
+            "type": "select",
+            "id": "image_position",
+            "label": "t:sections.hero.blocks.slide.settings.image_position.label",
+            "default": "center center",
+            "options": [
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position.options__1.label",
+                "value": "top left"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position.options__2.label",
+                "value": "top center"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position.options__3.label",
+                "value": "top right"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position.options__4.label",
+                "value": "center left"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position.options__5.label",
+                "value": "center center"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position.options__6.label",
+                "value": "center right"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position.options__7.label",
+                "value": "bottom left"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position.options__8.label",
+                "value": "bottom center"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position.options__9.label",
+                "value": "bottom right"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "image_position_mobile",
+            "label": "t:sections.hero.blocks.slide.settings.image_position_mobile.label",
+            "default": "center center",
+            "options": [
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position_mobile.options__1.label",
+                "value": "top left"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position_mobile.options__2.label",
+                "value": "top center"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position_mobile.options__3.label",
+                "value": "top right"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position_mobile.options__4.label",
+                "value": "center left"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position_mobile.options__5.label",
+                "value": "center center"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position_mobile.options__6.label",
+                "value": "center right"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position_mobile.options__7.label",
+                "value": "bottom left"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position_mobile.options__8.label",
+                "value": "bottom center"
+              },
+              {
+                "label": "t:sections.hero.blocks.slide.settings.image_position_mobile.options__9.label",
+                "value": "bottom right"
+              }
+            ]
+          },
+          {
+            "type": "url",
+            "id": "slide_link",
+            "label": "t:sections.hero.blocks.slide.settings.slide_link.label",
+            "info": "t:sections.hero.blocks.slide.settings.slide_link.info"
+          },
+          {
+            "type": "header",
+            "content": "t:sections.hero.blocks.slide.settings.header__2.content"
+          },
+          {
+            "type": "text",
+            "id": "video",
+            "label": "t:sections.hero.blocks.slide.settings.video.label",
+            "info": "t:sections.hero.blocks.slide.settings.video.info",
+            "placeholder": "background-video.mp4"
+          },
+          {
+            "type": "header",
+            "content": "t:sections.hero.blocks.slide.settings.header__3.content"
+          },
+          {
+            "type": "text",
+            "id": "heading_text",
+            "label": "t:sections.hero.blocks.slide.settings.heading_text.label",
+            "default": "Slideshow"
+          },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "t:sections.hero.blocks.slide.settings.text.label",
+            "default": "<p>Use overlay text to give your customers insight into your brand. Select imagery and text that relates to your story.</p>"
+          },
+          {
+            "type": "select",
+            "id": "text_position",
+            "label": "t:sections.hero.blocks.slide.settings.text_position.label",
+            "default": "align-center",
+            "options": [
+              {
+                "value": "align-top",
+                "label": "t:sections.hero.blocks.slide.settings.text_position.options__1.label"
+              },
+              {
+                "value": "align-center",
+                "label": "t:sections.hero.blocks.slide.settings.text_position.options__2.label"
+              },
+              {
+                "value": "align-bottom",
+                "label": "t:sections.hero.blocks.slide.settings.text_position.options__3.label"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "text_position_mobile",
+            "label": "t:sections.hero.blocks.slide.settings.text_position_mobile.label",
+            "default": "align-center",
+            "options": [
+              {
+                "value": "align-top",
+                "label": "t:sections.hero.blocks.slide.settings.text_position_mobile.options__1.label"
+              },
+              {
+                "value": "align-center",
+                "label": "t:sections.hero.blocks.slide.settings.text_position_mobile.options__2.label"
+              },
+              {
+                "value": "align-bottom",
+                "label": "t:sections.hero.blocks.slide.settings.text_position_mobile.options__3.label"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "text_alignment",
+            "label": "t:sections.hero.blocks.slide.settings.text_alignment.label",
+            "default": "text-center",
+            "options": [
+              {
+                "value": "text-left",
+                "label": "t:sections.hero.blocks.slide.settings.text_alignment.options__1.label"
+              },
+              {
+                "value": "text-center",
+                "label": "t:sections.hero.blocks.slide.settings.text_alignment.options__2.label"
+              },
+              {
+                "value": "text-right",
+                "label": "t:sections.hero.blocks.slide.settings.text_alignment.options__3.label"
+              },
+              {
+                "value": "text-justify",
+                "label": "t:sections.hero.blocks.slide.settings.text_alignment.options__4.label"
+              }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "text_alignment_mobile",
+            "label": "t:sections.hero.blocks.slide.settings.text_alignment_mobile.label",
+            "default": "text-center",
+            "options": [
+              {
+                "value": "text-left",
+                "label": "t:sections.hero.blocks.slide.settings.text_alignment_mobile.options__1.label"
+              },
+              {
+                "value": "text-center",
+                "label": "t:sections.hero.blocks.slide.settings.text_alignment_mobile.options__2.label"
+              },
+              {
+                "value": "text-right",
+                "label": "t:sections.hero.blocks.slide.settings.text_alignment_mobile.options__3.label"
+              },
+              {
+                "value": "text-justify",
+                "label": "t:sections.hero.blocks.slide.settings.text_alignment_mobile.options__4.label"
+              }
+            ]
+          },
+          {
+            "type": "header",
+            "content": "t:sections.hero.blocks.slide.settings.header__4.content"
+          },
+          {
+            "type": "checkbox",
+            "id": "enable_custom_fonts",
+            "label": "t:sections.hero.blocks.slide.settings.enable_custom_fonts.label",
+            "default": false,
+            "info": "t:sections.hero.blocks.slide.settings.enable_custom_fonts.info"
+          },
+          {
+            "type": "font_picker",
+            "id": "slideshow_family",
+            "label": "t:sections.hero.blocks.slide.settings.slideshow_family.label",
+            "default": "poppins_n4"
+          },
+          {
+            "type": "header",
+            "content": "t:sections.hero.blocks.slide.settings.header__5.content"
+          },
+          {
+            "type": "text",
+            "id": "button_label",
+            "label": "t:sections.hero.blocks.slide.settings.button_label.label",
+            "default": "Shop now"
+          },
+          {
+            "type": "url",
+            "id": "button_link",
+            "label": "t:sections.hero.blocks.slide.settings.button_link.label",
+            "default": "/collections/all"
+          },
+          {
+            "type": "select",
+            "id": "button_style",
+            "label": "t:sections.hero.blocks.slide.settings.button_style.label",
+            "default": "btn--primary",
+            "options": [
+              {
+                "value": "",
+                "label": "t:sections.hero.blocks.slide.settings.button_style.options__1.label"
+              },
+              {
+                "value": "btn--primary",
+                "label": "t:sections.hero.blocks.slide.settings.button_style.options__2.label"
+              },
+              {
+                "value": "btn-outline-primary",
+                "label": "t:sections.hero.blocks.slide.settings.button_style.options__3.label"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "button_label_2",
+            "label": "t:sections.hero.blocks.slide.settings.button_label_2.label",
+            "default": "Learn more"
+          },
+          {
+            "type": "url",
+            "id": "button_link_2",
+            "label": "t:sections.hero.blocks.slide.settings.button_link_2.label",
+            "default": "/collections/all"
+          },
+          {
+            "type": "select",
+            "id": "button_style_2",
+            "label": "t:sections.hero.blocks.slide.settings.button_style_2.label",
+            "default": "",
+            "options": [
+              {
+                "value": "",
+                "label": "t:sections.hero.blocks.slide.settings.button_style_2.options__1.label"
+              },
+              {
+                "value": "btn--primary",
+                "label": "t:sections.hero.blocks.slide.settings.button_style_2.options__2.label"
+              },
+              {
+                "value": "btn-outline-primary",
+                "label": "t:sections.hero.blocks.slide.settings.button_style_2.options__3.label"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "t:sections.hero.presets.name",
+        "category": "t:sections.hero.presets.category"
+      }
+    ]
+  }
+{% endschema %}

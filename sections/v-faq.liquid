@@ -1,0 +1,342 @@
+<style>
+  /* -------------------------------------------------------------------------
+     EXACT REFERENCE FAQ SECTION STYLES
+     ------------------------------------------------------------------------- */
+  .v-ref-faq-section {
+    position: relative !important;
+    width: 100% !important;
+    background: #f6fbf6 !important;
+    padding: 6rem 0 !important;
+    overflow: hidden !important;
+    color: #072f23 !important;
+    border-bottom: 1px solid rgba(7, 47, 35, 0.08) !important;
+  }
+
+  .v-ref-faq-container {
+    max-width: 960px !important;
+    margin: 0 auto !important;
+    padding: 0 2rem !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  .v-ref-faq-header {
+    text-align: center !important;
+    margin-bottom: 2.5rem !important;
+  }
+
+  .v-ref-faq-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 0.45rem 1.4rem !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(7, 47, 35, 0.1) !important;
+    border-radius: 9999px !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #072f23 !important;
+    margin-bottom: 1.25rem !important;
+    backdrop-filter: blur(10px) !important;
+    box-shadow: 0 4px 15px rgba(7, 47, 35, 0.05) !important;
+  }
+
+  .v-ref-faq-title {
+    font-size: 3rem !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    color: #072f23 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .v-ref-faq-subtitle {
+    font-size: 1.1rem !important;
+    line-height: 1.65 !important;
+    color: rgba(7, 47, 35, 0.8) !important;
+    margin: 0 auto 2.5rem auto !important;
+    max-width: 680px !important;
+  }
+
+  /* Reference White Card Accordion List */
+  .v-ref-faq-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.15rem !important;
+  }
+
+  .v-ref-faq-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(7, 47, 35, 0.08) !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 30px rgba(7, 47, 35, 0.05) !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+  }
+
+  .v-ref-faq-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18) !important;
+  }
+
+  .v-ref-faq-btn {
+    width: 100% !important;
+    padding: 1.6rem 2rem !important;
+    background: transparent !important;
+    border: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1.25rem !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    color: #072f23 !important;
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+  }
+
+  .v-ref-faq-toggle-icon {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50% !important;
+    background: #f6fbf6 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #072f23 !important;
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    flex-shrink: 0 !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .v-ref-faq-card.open .v-ref-faq-toggle-icon {
+    background: linear-gradient(135deg, #072f23 0%, #136b4f 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(7, 47, 35, 0.2) !important;
+  }
+
+  .v-ref-faq-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+    padding: 0 2rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: rgba(7, 47, 35, 0.85);
+    border-top: 0px solid transparent;
+  }
+
+  .v-ref-faq-card.open .v-ref-faq-body {
+    max-height: 400px;
+    padding: 1.25rem 2rem 1.85rem 2rem;
+    border-top: 1px dashed #e2e8f0;
+  }
+
+  @media screen and (max-width: 768px) {
+    .v-ref-faq-section {
+      padding: 3.5rem 0 !important;
+    }
+    .v-ref-faq-container {
+      padding: 0 1rem !important;
+    }
+    .v-ref-faq-badge {
+      padding: 0.35rem 0.95rem !important;
+      font-size: 0.72rem !important;
+      margin-bottom: 0.75rem !important;
+    }
+    .v-ref-faq-title {
+      font-size: 1.85rem !important;
+      margin-bottom: 0.75rem !important;
+    }
+    .v-ref-faq-subtitle {
+      font-size: 0.95rem !important;
+      margin-bottom: 1.5rem !important;
+    }
+    .v-ref-faq-card {
+      border-radius: 16px !important;
+    }
+    .v-ref-faq-btn {
+      padding: 1.15rem 1.25rem !important;
+      font-size: 0.95rem !important;
+      gap: 0.75rem !important;
+    }
+    .v-ref-faq-toggle-icon {
+      width: 32px !important;
+      height: 32px !important;
+      font-size: 1.1rem !important;
+    }
+    .v-ref-faq-card.open .v-ref-faq-body {
+      padding: 0.85rem 1.25rem 1.25rem 1.25rem !important;
+      font-size: 0.88rem !important;
+      line-height: 1.55 !important;
+    }
+  }
+</style>
+
+{%- if section.settings.show_section != false -%}
+<section class="v-ref-faq-section" id="faq">
+  <div class="v-ref-faq-container">
+    <div class="v-ref-faq-header">
+      {%- if section.settings.badge != blank -%}
+        <div class="v-ref-faq-badge">
+          <span>{{ section.settings.badge | escape }}</span>
+        </div>
+      {%- endif -%}
+
+      <h2 class="v-ref-faq-title">
+        {{ section.settings.title | default: 'Got Questions? We Have Answers.' | escape }}
+      </h2>
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="v-ref-faq-subtitle">
+          {{ section.settings.subtitle | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <!-- Reference Accordion List -->
+    <div class="v-ref-faq-list">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="v-ref-faq-card {% if forloop.first %}open{% endif %}" {{ block.shopify_attributes }}>
+            <button class="v-ref-faq-btn" onclick="vToggleRefFaq(this)">
+              <span>{{ block.settings.question | escape }}</span>
+              <div class="v-ref-faq-toggle-icon">{% if forloop.first %}×{% else %}+{% endif %}</div>
+            </button>
+            <div class="v-ref-faq-body">
+              {{ block.settings.answer }}
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Item 1: Shipping -->
+        <div class="v-ref-faq-card open">
+          <button class="v-ref-faq-btn" onclick="vToggleRefFaq(this)">
+            <span>How long does shipping take and how do I track my order?</span>
+            <div class="v-ref-faq-toggle-icon">×</div>
+          </button>
+          <div class="v-ref-faq-body">
+            Shipping takes around 14 business days. All orders include tracked shipping.
+          </div>
+        </div>
+
+        <!-- Item 2: Free Shipping -->
+        <div class="v-ref-faq-card">
+          <button class="v-ref-faq-btn" onclick="vToggleRefFaq(this)">
+            <span>Do you offer Free Shipping on orders?</span>
+            <div class="v-ref-faq-toggle-icon">+</div>
+          </button>
+          <div class="v-ref-faq-body">
+            Yes! We offer <strong>Free Tracked Shipping</strong> on all orders over $100. Standard shipping rates apply to orders below $100.
+          </div>
+        </div>
+
+        <!-- Item 3: Guarantee -->
+        <div class="v-ref-faq-card">
+          <button class="v-ref-faq-btn" onclick="vToggleRefFaq(this)">
+            <span>What is your 14-Day Money-Back Guarantee & Return Policy?</span>
+            <div class="v-ref-faq-toggle-icon">+</div>
+          </button>
+          <div class="v-ref-faq-body">
+            Love your VENDACTA hardware or return it hassle-free within 14 days for a full refund. We provide a prepaid return shipping label with zero restocking fees.
+          </div>
+        </div>
+
+
+        <!-- Item 5: Orders -->
+        <div class="v-ref-faq-card">
+          <button class="v-ref-faq-btn" onclick="vToggleRefFaq(this)">
+            <span>What payment methods do you accept?</span>
+            <div class="v-ref-faq-toggle-icon">+</div>
+          </button>
+          <div class="v-ref-faq-body">
+            We accept all major credit cards (Visa, MasterCard, American Express, Discover), Apple Pay, Google Pay, PayPal, and Shop Pay.
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  function vToggleRefFaq(btn) {
+    var card = btn.closest('.v-ref-faq-card');
+    var isOpen = card.classList.contains('open');
+    var icon = card.querySelector('.v-ref-faq-toggle-icon');
+
+    var allCards = document.querySelectorAll('.v-ref-faq-card');
+    allCards.forEach(function(c) {
+      c.classList.remove('open');
+      var i = c.querySelector('.v-ref-faq-toggle-icon');
+      if (i) i.innerText = '+';
+    });
+
+    if (!isOpen) {
+      card.classList.add('open');
+      if (icon) icon.innerText = '×';
+    }
+  }
+</script>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Customer FAQ Reference",
+    "class": "v-ref-faq-wrapper",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_section",
+        "label": "Show FAQ Section",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "badge",
+        "label": "Badge text",
+        "default": "FREQUENTLY ASKED QUESTIONS"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Got Questions? We Have Answers."
+      },
+      {
+        "type": "textarea",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "default": "Everything you need to know about our products, shipping, returns, and satisfaction guarantees."
+      }
+    ],
+    "blocks": [
+      {
+        "type": "faq_item",
+        "name": "FAQ Item",
+        "settings": [
+          {
+            "type": "text",
+            "id": "question",
+            "label": "Question",
+            "default": "Frequently Asked Question"
+          },
+          {
+            "type": "richtext",
+            "id": "answer",
+            "label": "Answer",
+            "default": "<p>Provide an answer to this question.</p>"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Customer FAQ Reference",
+        "category": "Store Information"
+      }
+    ]
+  }
+{% endschema %}

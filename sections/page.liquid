@@ -1,0 +1,154 @@
+{%- if page.handle == 'about-us' -%}
+  <div class="box v-about-section" style="padding: 3.5rem 0 5rem;">
+    <div class="wrapper">
+      <div class="v-about-card">
+        <p class="v-about-kicker">Vendacta</p>
+        <h1 class="v-about-title">About Us</h1>
+        <p class="v-about-lead">Smart choices for everyday living.</p>
+
+        {%- unless page.content == blank -%}
+          <div class="v-about-copy rte">
+            {{ page.content }}
+          </div>
+        {%- endunless -%}
+
+        <div class="v-about-actions">
+          <a class="v-about-btn v-about-btn--primary" href="/collections/all">Shop catalog</a>
+          <a class="v-about-btn" href="mailto:vendacta6@gmail.com">vendacta6@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .v-about-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid rgba(7, 47, 35, 0.12);
+      border-radius: 20px;
+      padding: 3rem 2.25rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(7, 47, 35, 0.04);
+    }
+
+    .v-about-kicker {
+      margin: 0 0 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #072f23;
+    }
+
+    .v-about-title {
+      margin: 0 0 0.75rem;
+      font-size: 2.4rem !important;
+      font-weight: 800 !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.02em;
+      color: #072f23 !important;
+    }
+
+    .v-about-lead {
+      margin: 0 0 1.5rem;
+      font-size: 1.05rem;
+      color: rgba(7, 47, 35, 0.75);
+    }
+
+    .v-about-copy {
+      text-align: left;
+      color: #072f23;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .v-about-copy ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .v-about-copy li {
+      margin: 0 0 1rem;
+      padding-left: 0;
+    }
+
+    .v-about-copy li:last-child {
+      margin-bottom: 0;
+    }
+
+    .v-about-copy a {
+      color: #072f23;
+      font-weight: 700;
+    }
+
+    .v-about-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .v-about-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.4rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(7, 47, 35, 0.18);
+      color: #072f23;
+      font-weight: 700;
+      text-decoration: none;
+      background: #ffffff;
+    }
+
+    .v-about-btn--primary {
+      background: #072f23;
+      border-color: #072f23;
+      color: #ffffff;
+    }
+
+    @media (max-width: 749px) {
+      .v-about-section {
+        padding: 2rem 0 3rem !important;
+      }
+
+      .v-about-card {
+        padding: 2rem 1.25rem;
+      }
+
+      .v-about-title {
+        font-size: 2rem !important;
+      }
+    }
+  </style>
+{%- else -%}
+<div class="box">
+  <div class="wrapper">
+    <div class="grid">
+      <div class="grid__item large--eight-twelfths push--large--two-twelfths">
+        <div class="section-header">
+          <div class="page-title-wrapper">
+            <h1 class="page-title">{{ page.title }}</h1>
+          </div>
+        </div>
+
+        {%- unless page.content == blank -%}
+          <div class="page-content rte">
+            {{ page.content }}
+          </div>
+        {%- endunless -%}
+      </div>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.page.name",
+  "settings": []
+}
+{% endschema %}

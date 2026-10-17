@@ -1,0 +1,1844 @@
+{%- assign nav_type = section.settings.navigation_type -%}
+
+<style>
+  /* Base reset & clean container */
+  #announcement,
+  .announcement-bar,
+  .announcement-section {
+    display: none !important;
+    height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  html,
+  body {
+    overflow-x: clip !important;
+  }
+
+  body,
+  #PageContainer,
+  .header-container,
+  .site-header {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  #shopify-section-header,
+  .shopify-section.header-section {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+  }
+
+  /* Infinite Horizontal Scrolling Marquee Ticker Bar */
+  .theme-marquee-bar {
+    background: linear-gradient(90deg, #072f23 0%, #0f5c43 50%, #072f23 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 0.55rem 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    position: relative !important;
+    width: 100% !important;
+    box-shadow: 0 4px 15px rgba(7, 47, 35, 0.15) !important;
+  }
+
+  .theme-marquee-track {
+    display: flex !important;
+    width: max-content !important;
+    animation: theme-marquee-scroll 24s linear infinite !important;
+  }
+
+  .theme-marquee-bar:hover .theme-marquee-track {
+    animation-play-state: paused !important;
+  }
+
+  .theme-marquee-content {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1.75rem !important;
+    padding-right: 1.75rem !important;
+  }
+
+  .theme-marquee-item {
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+  }
+
+  .theme-marquee-item.highlight-yellow {
+    color: #fef08a !important;
+    text-shadow: 0 0 10px rgba(254, 240, 138, 0.5) !important;
+  }
+
+  .theme-marquee-item.highlight-pink {
+    color: #f472b6 !important;
+  }
+
+  .theme-marquee-sep {
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-size: 0.75rem !important;
+  }
+
+  @keyframes theme-marquee-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* -------------------------------------------------------------
+     PREMIUM MODERN NAVBAR STYLES
+     Order: Home -> Categories -> All Products -> Contact
+     Design: Centered logo, icons on right, sticky, clean hover
+  ------------------------------------------------------------- */
+  .v-header-wrapper {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1000 !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(16px) saturate(1.2) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.2) !important;
+    transition: box-shadow 0.25s ease !important;
+  }
+
+  .v-header-wrapper.is-scrolled {
+    box-shadow: 0 4px 20px rgba(7, 47, 35, 0.08) !important;
+  }
+
+  .v-site-header {
+    width: 100% !important;
+    border-bottom: 1px solid rgba(7, 47, 35, 0.08) !important;
+    position: relative !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+  }
+
+  .v-header-container {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 0.85rem 2rem !important;
+    min-height: 72px !important;
+    box-sizing: border-box !important;
+    gap: 1rem !important;
+  }
+
+  /* Left column: Nav links */
+  .v-header-col.v-header-left {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  .v-hamburger-btn {
+    display: none !important;
+  }
+
+  .v-nav-desktop {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .v-nav-list {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1.25rem !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .v-nav-item {
+    position: relative !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #v-categories-item,
+  .v-mobile-nav-item--categories {
+    display: none !important;
+  }
+
+  .v-nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    font-family: inherit !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    color: #072f23 !important;
+    text-decoration: none !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 0.5rem 0.95rem !important;
+    border-radius: 9999px !important;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+  }
+
+  .v-nav-link:hover {
+    color: #136b4f !important;
+    background: rgba(7, 47, 35, 0.05) !important;
+    text-decoration: none !important;
+  }
+
+  .v-nav-link.is-active {
+    color: #072f23 !important;
+    background: #e4f6e2 !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: 0 2px 8px rgba(7, 47, 35, 0.04) !important;
+  }
+
+  .v-nav-icon {
+    width: 18px !important;
+    height: 18px !important;
+    stroke: currentColor !important;
+    flex-shrink: 0 !important;
+  }
+
+  .v-chevron-icon {
+    width: 14px !important;
+    height: 14px !important;
+    stroke: currentColor !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.22s ease !important;
+  }
+
+  .v-nav-item--has-dropdown:hover .v-chevron-icon,
+  .v-nav-item--has-dropdown.is-open .v-chevron-icon {
+    transform: rotate(180deg) !important;
+  }
+
+  /* Desktop Categories Dropdown */
+  .v-dropdown-menu {
+    position: absolute !important;
+    top: calc(100% + 12px) !important;
+    left: 0 !important;
+    min-width: 290px !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(7, 47, 35, 0.08) !important;
+    border-radius: 16px !important;
+    padding: 0.65rem !important;
+    box-shadow: 0 16px 36px rgba(7, 47, 35, 0.12), 0 4px 12px rgba(7, 47, 35, 0.04) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(8px) scale(0.98) !important;
+    transform-origin: top left !important;
+    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.2s ease !important;
+    z-index: 1050 !important;
+    pointer-events: none !important;
+  }
+
+  /* Invisible hover bridge */
+  .v-dropdown-menu::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -14px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 14px !important;
+  }
+
+  .v-nav-item--has-dropdown:hover .v-dropdown-menu,
+  .v-nav-item--has-dropdown.is-open .v-dropdown-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) scale(1) !important;
+    pointer-events: auto !important;
+  }
+
+  .v-dropdown-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.3rem !important;
+  }
+
+  .v-dropdown-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.85rem !important;
+    padding: 0.65rem 0.85rem !important;
+    border-radius: 10px !important;
+    color: #072f23 !important;
+    text-decoration: none !important;
+    transition: background 0.18s ease, transform 0.18s ease !important;
+  }
+
+  .v-dropdown-link:hover {
+    background: #e4f6e2 !important;
+    color: #072f23 !important;
+    transform: translateX(3px) !important;
+    text-decoration: none !important;
+  }
+
+  .v-dropdown-link.is-active {
+    background: #e4f6e2 !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+  }
+
+  .v-dropdown-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 8px !important;
+    background: rgba(7, 47, 35, 0.05) !important;
+    color: #072f23 !important;
+    flex-shrink: 0 !important;
+    transition: background 0.2s ease, color 0.2s ease !important;
+  }
+
+  .v-dropdown-link:hover .v-dropdown-icon {
+    background: #ffffff !important;
+    color: #136b4f !important;
+  }
+
+  .v-dropdown-text {
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: left !important;
+  }
+
+  .v-dropdown-title {
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    color: #072f23 !important;
+    line-height: 1.25 !important;
+  }
+
+  .v-dropdown-desc {
+    font-size: 0.75rem !important;
+    color: rgba(7, 47, 35, 0.6) !important;
+    line-height: 1.2 !important;
+    margin-top: 2px !important;
+  }
+
+  .v-dropdown-divider {
+    height: 1px !important;
+    background: rgba(7, 47, 35, 0.08) !important;
+    margin: 0.35rem 0.5rem !important;
+  }
+
+  /* Center column: Centered Logo */
+  .v-header-col.v-header-center {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .v-nav-logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+    margin: 0 auto !important;
+  }
+
+  .v-nav-logo-img {
+    max-width: {{ section.settings.logo_width | default: 180 }}px !important;
+    max-height: 60px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  .v-nav-logo-text {
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    color: #072f23 !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    line-height: 1 !important;
+  }
+
+  /* Right column: Account & Cart */
+  .v-header-col.v-header-right {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 0.85rem !important;
+  }
+
+  .v-action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    color: #072f23 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    text-decoration: none !important;
+    position: relative !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .v-action-btn:hover {
+    background: rgba(7, 47, 35, 0.05) !important;
+    color: #136b4f !important;
+    border-color: rgba(7, 47, 35, 0.1) !important;
+    transform: translateY(-2px) !important;
+    text-decoration: none !important;
+  }
+
+  .v-action-icon {
+    width: 22px !important;
+    height: 22px !important;
+    stroke: currentColor !important;
+    display: block !important;
+  }
+
+  .v-cart-count {
+    position: absolute !important;
+    top: 2px !important;
+    right: 2px !important;
+    background: #072f23 !important;
+    color: #ffffff !important;
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+    min-width: 19px !important;
+    height: 19px !important;
+    padding: 0 4px !important;
+    border-radius: 9999px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    border: 2px solid #ffffff !important;
+    box-sizing: border-box !important;
+    pointer-events: none !important;
+  }
+
+  /* -------------------------------------------------------------
+     MOBILE DESIGN & RESPONSIVENESS
+     Hamburger on left, Logo centered, Cart on right
+     Slide-out menu with Categories submenu & back button
+  ------------------------------------------------------------- */
+  @media (max-width: 1024px) {
+    .v-nav-desktop,
+    .v-account-btn {
+      display: none !important;
+    }
+
+    .v-header-container {
+      padding: 0.65rem 1rem !important;
+      min-height: 60px !important;
+      gap: 0.5rem !important;
+    }
+
+    .v-hamburger-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 40px !important;
+      height: 40px !important;
+      border-radius: 50% !important;
+      background: transparent !important;
+      border: none !important;
+      color: #072f23 !important;
+      cursor: pointer !important;
+      padding: 0 !important;
+      transition: background 0.2s ease !important;
+    }
+
+    .v-hamburger-btn:hover {
+      background: rgba(7, 47, 35, 0.05) !important;
+    }
+
+    .v-nav-logo-img {
+      max-width: {{ section.settings.logo_mobile_width | default: 135 }}px !important;
+      max-height: 46px !important;
+    }
+
+    .v-action-btn {
+      width: 40px !important;
+      height: 40px !important;
+    }
+  }
+
+  /* Mobile Slide-out Menu Drawer */
+  .v-mobile-drawer {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 99999 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: visibility 0.3s ease !important;
+  }
+
+  .v-mobile-drawer.is-open {
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .v-mobile-drawer-backdrop {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(7, 47, 35, 0.45) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    opacity: 0 !important;
+    transition: opacity 0.3s ease !important;
+  }
+
+  .v-mobile-drawer.is-open .v-mobile-drawer-backdrop {
+    opacity: 1 !important;
+  }
+
+  .v-mobile-drawer-panel {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 86% !important;
+    max-width: 350px !important;
+    height: 100% !important;
+    background: #ffffff !important;
+    box-shadow: 4px 0 24px rgba(7, 47, 35, 0.18) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    overflow: hidden !important;
+  }
+
+  .v-mobile-drawer.is-open .v-mobile-drawer-panel {
+    transform: translateX(0) !important;
+  }
+
+  .v-mobile-drawer-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 1.1rem 1.25rem !important;
+    border-bottom: 1px solid rgba(7, 47, 35, 0.08) !important;
+    flex-shrink: 0 !important;
+  }
+
+  .v-mobile-logo-img {
+    max-width: 130px !important;
+    max-height: 42px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  .v-mobile-logo-text {
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.05em !important;
+    color: #072f23 !important;
+    text-transform: uppercase !important;
+  }
+
+  .v-mobile-close-btn {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50% !important;
+    background: rgba(7, 47, 35, 0.05) !important;
+    border: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #072f23 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .v-mobile-close-btn:hover {
+    background: rgba(7, 47, 35, 0.1) !important;
+    transform: rotate(90deg) !important;
+  }
+
+  /* Two-Panel Sliding Mechanism for Categories Submenu */
+  .v-mobile-slider-container {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+
+  .v-mobile-panel {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    padding: 1.25rem 1rem !important;
+    box-sizing: border-box !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  .v-mobile-panel--main {
+    transform: translateX(0) !important;
+  }
+
+  .v-mobile-drawer.show-submenu .v-mobile-panel--main {
+    transform: translateX(-100%) !important;
+  }
+
+  .v-mobile-panel--submenu {
+    transform: translateX(100%) !important;
+  }
+
+  .v-mobile-drawer.show-submenu .v-mobile-panel--submenu {
+    transform: translateX(0) !important;
+  }
+
+  /* Submenu Top Bar with Back Button */
+  .v-mobile-submenu-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-bottom: 0.9rem !important;
+    margin-bottom: 0.9rem !important;
+    border-bottom: 1px solid rgba(7, 47, 35, 0.08) !important;
+  }
+
+  .v-mobile-back-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    background: transparent !important;
+    border: none !important;
+    color: #072f23 !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    padding: 0.45rem 0.65rem !important;
+    border-radius: 8px !important;
+    transition: background 0.2s ease, color 0.2s ease !important;
+  }
+
+  .v-mobile-back-btn:hover {
+    background: #e4f6e2 !important;
+    color: #136b4f !important;
+  }
+
+  .v-mobile-submenu-title {
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: rgba(7, 47, 35, 0.5) !important;
+  }
+
+  /* Mobile Navigation Item & Link Styles */
+  .v-mobile-nav-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.4rem !important;
+  }
+
+  .v-mobile-nav-item {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .v-mobile-nav-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding: 0.85rem 1rem !important;
+    border-radius: 12px !important;
+    color: #072f23 !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+    transition: background 0.2s ease, color 0.2s ease !important;
+  }
+
+  .v-mobile-nav-link:hover {
+    background: rgba(7, 47, 35, 0.04) !important;
+    color: #136b4f !important;
+    text-decoration: none !important;
+  }
+
+  .v-mobile-nav-link.is-active {
+    background: #e4f6e2 !important;
+    color: #072f23 !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+  }
+
+  .v-mobile-link-inner {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+  }
+
+  .v-mobile-arrow {
+    stroke: rgba(7, 47, 35, 0.4) !important;
+    transition: transform 0.2s ease, stroke 0.2s ease !important;
+  }
+
+  .v-mobile-nav-link:hover .v-mobile-arrow {
+    transform: translateX(3px) !important;
+    stroke: #136b4f !important;
+  }
+
+  .v-mobile-divider {
+    height: 1px !important;
+    background: rgba(7, 47, 35, 0.08) !important;
+    margin: 1.25rem 0 !important;
+  }
+
+  .v-mobile-account-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0.75rem !important;
+    color: #072f23 !important;
+  }
+
+  .v-mobile-nav-link--highlight {
+    background: rgba(7, 47, 35, 0.04) !important;
+    font-weight: 700 !important;
+  }
+</style>
+
+<div id="v-header-wrapper" class="v-header-wrapper">
+  <!-- Main Header Bar -->
+  <header class="v-site-header" role="banner">
+    <div class="v-header-container">
+      
+      <!-- LEFT: Hamburger (Mobile) & Navigation Links (Desktop) -->
+      <div class="v-header-col v-header-left">
+        <!-- Mobile Hamburger Toggle -->
+        <button
+          type="button"
+          class="v-hamburger-btn js-v-mobile-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="v-mobile-drawer"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- Desktop Navigation: Home -> Categories -> All Products -> Contact -->
+        <nav class="v-nav-desktop" role="navigation" aria-label="Main Navigation">
+          <ul class="v-nav-list">
+            <!-- 1. Home -->
+            <li class="v-nav-item">
+              <a href="{{ routes.root_url }}" class="v-nav-link{% if request.page_type == 'index' or request.path == '/' %} is-active{% endif %}">
+                Home
+              </a>
+            </li>
+
+            <!-- 2. Categories (with icon and dropdown) -->
+            <li class="v-nav-item v-nav-item--has-dropdown" id="v-categories-item">
+              <button
+                type="button"
+                class="v-nav-link v-nav-link--dropdown js-v-categories-toggle{% if request.page_type == 'collection' and request.path != '/collections/all' %} is-active{% endif %}"
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="v-categories-menu"
+              >
+                <!-- Categories 4-grid SVG Icon -->
+                <svg class="v-nav-icon v-category-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+                <span>Categories</span>
+                <!-- Chevron Down Icon -->
+                <svg class="v-chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <!-- Categories Dropdown Menu -->
+              <div class="v-dropdown-menu" id="v-categories-menu" role="menu">
+                <div class="v-dropdown-inner">
+                  <a href="/collections/electronics" class="v-dropdown-link{% if request.path contains 'electronics' %} is-active{% endif %}" role="menuitem">
+                    <span class="v-dropdown-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    </span>
+                    <span class="v-dropdown-text">
+                      <span class="v-dropdown-title">Electronics</span>
+                      <span class="v-dropdown-desc">Smart acoustics &amp; modern gear</span>
+                    </span>
+                  </a>
+
+                  <a href="/collections/accessory" class="v-dropdown-link{% if request.path contains 'accessory' %} is-active{% endif %}" role="menuitem">
+                    <span class="v-dropdown-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    </span>
+                    <span class="v-dropdown-text">
+                      <span class="v-dropdown-title">Accessories</span>
+                      <span class="v-dropdown-desc">Curated daily essentials</span>
+                    </span>
+                  </a>
+
+                  <a href="/collections/fashion-clothes" class="v-dropdown-link{% if request.path contains 'fashion-clothes' %} is-active{% endif %}" role="menuitem">
+                    <span class="v-dropdown-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg>
+                    </span>
+                    <span class="v-dropdown-text">
+                      <span class="v-dropdown-title">Fashion &amp; Clothes</span>
+                      <span class="v-dropdown-desc">Modern everyday apparel</span>
+                    </span>
+                  </a>
+
+                  <div class="v-dropdown-divider"></div>
+
+                  <a href="/collections/all" class="v-dropdown-link{% if request.path == '/collections/all' %} is-active{% endif %}" role="menuitem">
+                    <span class="v-dropdown-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                    </span>
+                    <span class="v-dropdown-text">
+                      <span class="v-dropdown-title">Browse All Collections</span>
+                      <span class="v-dropdown-desc">Explore full store catalog &rarr;</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </li>
+
+            <!-- 3. All Products -->
+            <li class="v-nav-item">
+              <a href="/collections/all" class="v-nav-link{% if request.path == '/collections/all' %} is-active{% endif %}">
+                All Products
+              </a>
+            </li>
+
+            <!-- 4. Contact -->
+            <li class="v-nav-item">
+              <a href="/pages/contact" class="v-nav-link{% if request.path == '/pages/contact' %} is-active{% endif %}">
+                Contact
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- CENTER: Centered Logo -->
+      <div class="v-header-col v-header-center">
+        {%- if request.page_type == 'index' -%}
+          <h1 class="v-nav-logo" itemscope itemtype="http://schema.org/Organization">
+        {%- else -%}
+          <div class="v-nav-logo" itemscope itemtype="http://schema.org/Organization">
+        {%- endif -%}
+
+        <a href="{{ routes.root_url }}" itemprop="url" class="v-nav-logo-link">
+          <meta itemprop="name" content="{{ shop.name }}">
+          {%- if section.settings.default_logo_svg != blank -%}
+            <img
+              class="v-nav-logo-img"
+              src="{{ section.settings.default_logo_svg | asset_url }}"
+              alt="{{ shop.name }}"
+              width="{{ section.settings.logo_width | default: 180 }}"
+              height="{{ section.settings.logo_width | default: 180 | divided_by: 3 | at_least: 24 }}"
+              loading="eager"
+            >
+          {%- elsif section.settings.default_logo != blank -%}
+            <img
+              class="v-nav-logo-img"
+              src="{{ section.settings.default_logo | image_url: width: 360 }}"
+              srcset="{{ section.settings.default_logo | image_url: width: 180 }} 1x, {{ section.settings.default_logo | image_url: width: 360 }} 2x"
+              alt="{{ shop.name }}"
+              width="{{ section.settings.logo_width | default: 180 }}"
+              height="{{ section.settings.default_logo.height | times: section.settings.logo_width | default: 180 | divided_by: section.settings.default_logo.width | at_least: 24 }}"
+              loading="eager"
+            >
+          {%- else -%}
+            <span class="v-nav-logo-text">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+
+        {%- if request.page_type == 'index' -%}
+          </h1>
+        {%- else -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- RIGHT: Search, Account & Cart Icons -->
+      <div class="v-header-col v-header-right">
+        <button
+          type="button"
+          class="v-action-btn v-search-btn js-drawer-open-button-top"
+          aria-controls="SearchDrawer"
+          aria-label="{{ 'general.search.title' | t }}"
+          title="{{ 'general.search.title' | t }}"
+        >
+          <svg class="v-action-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Account Icon -->
+        <a
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          class="v-action-btn v-account-btn"
+          aria-label="{%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'layout.customer.log_in' | t }}{%- endif -%}"
+          title="{%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'layout.customer.log_in' | t }}{%- endif -%}"
+        >
+          <svg class="v-action-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+
+        <!-- Cart Icon (Integrates with AJAX Cart Drawer) -->
+        <a
+          href="{{ routes.cart_url }}"
+          class="v-action-btn v-cart-btn js-drawer-open-button-right"
+          aria-controls="{%- if settings.cart_type == 'drawer' or settings.cart_type == 'page' -%}CartDrawer{%- else -%}CartModal{%- endif -%}"
+          aria-label="{{ 'layout.cart.title' | t }}"
+          title="{{ 'layout.cart.title' | t }}"
+        >
+          <svg class="v-action-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="v-cart-count cart-count">
+            {%- if cart.item_count <= 99 -%}
+              {{ cart.item_count }}
+            {%- else -%}
+              99+
+            {%- endif -%}
+          </span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Infinite Horizontal Scrolling Marquee Ticker Bar (Under Navbar) -->
+  <div class="theme-marquee-bar">
+    <div class="theme-marquee-track">
+      <div class="theme-marquee-content">
+        <span class="theme-marquee-item highlight-yellow">🔥 SALE 50% OFF ON ALL PRODUCTS</span>
+        <span class="theme-marquee-sep">✦</span>
+        <span class="theme-marquee-item">BUY NOW AND YOU WILL FIND SPECIAL OFFERS</span>
+        <span class="theme-marquee-sep">✦</span>
+        <span class="theme-marquee-item highlight-pink">BUY TWO GET ONE FOR FREE</span>
+        <span class="theme-marquee-sep">✦</span>
+        <span class="theme-marquee-item">FREE TRACKED SHIPPING ON ALL ORDERS OVER $100</span>
+        <span class="theme-marquee-sep">✦</span>
+        <span class="theme-marquee-item highlight-yellow">PROMO CODE: NEXUS10 FOR EXTRA 10% OFF</span>
+        <span class="theme-marquee-sep">✦</span>
+      </div>
+      <!-- Duplicate content for seamless infinite looping -->
+      <div class="theme-marquee-content" aria-hidden="true">
+        <span class="theme-marquee-item highlight-yellow">🔥 SALE 50% OFF ON ALL PRODUCTS</span>
+        <span class="theme-marquee-sep">✦</span>
+        <span class="theme-marquee-item">BUY NOW AND YOU WILL FIND SPECIAL OFFERS</span>
+        <span class="theme-marquee-sep">✦</span>
+        <span class="theme-marquee-item highlight-pink">BUY TWO GET ONE FOR FREE</span>
+        <span class="theme-marquee-sep">✦</span>
+        <span class="theme-marquee-item">FREE TRACKED SHIPPING ON ALL ORDERS OVER $100</span>
+        <span class="theme-marquee-sep">✦</span>
+        <span class="theme-marquee-item highlight-yellow">PROMO CODE: NEXUS10 FOR EXTRA 10% OFF</span>
+        <span class="theme-marquee-sep">✦</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Slide-out Menu Drawer -->
+<div id="v-mobile-drawer" class="v-mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+  <div class="v-mobile-drawer-backdrop js-v-mobile-close"></div>
+
+  <div class="v-mobile-drawer-panel">
+    <!-- Header of the drawer -->
+    <div class="v-mobile-drawer-header">
+      <div class="v-mobile-drawer-logo">
+        {%- if section.settings.default_logo != blank -%}
+          <img
+            src="{{ section.settings.default_logo | image_url: width: 140 }}"
+            alt="{{ shop.name }}"
+            class="v-mobile-logo-img"
+            width="{{ section.settings.logo_mobile_width | default: 135 }}"
+            height="{{ section.settings.default_logo.height | times: section.settings.logo_mobile_width | default: 135 | divided_by: section.settings.default_logo.width | at_least: 20 }}"
+          >
+        {%- else -%}
+          <span class="v-mobile-logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </div>
+      <button type="button" class="v-mobile-close-btn js-v-mobile-close" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Two-Panel Slider Container -->
+    <div class="v-mobile-slider-container">
+      <!-- Panel 1: Main Menu -->
+      <div class="v-mobile-panel v-mobile-panel--main" id="v-mobile-panel-main">
+        <nav class="v-mobile-nav" role="navigation" aria-label="Mobile Navigation">
+          <ul class="v-mobile-nav-list">
+            <!-- 1. Home -->
+            <li class="v-mobile-nav-item">
+              <a href="{{ routes.root_url }}" class="v-mobile-nav-link{% if request.page_type == 'index' or request.path == '/' %} is-active{% endif %}">
+                Home
+              </a>
+            </li>
+
+            <!-- 2. Categories (Opens Submenu) -->
+            <li class="v-mobile-nav-item v-mobile-nav-item--categories">
+              <button
+                type="button"
+                class="v-mobile-nav-link v-mobile-nav-link--trigger js-v-open-submenu{% if request.page_type == 'collection' and request.path != '/collections/all' %} is-active{% endif %}"
+                aria-controls="v-mobile-panel-categories"
+                aria-expanded="false"
+              >
+                <span class="v-mobile-link-inner">
+                  <svg class="v-nav-icon v-category-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                  </svg>
+                  <span>Categories</span>
+                </span>
+                <svg class="v-mobile-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </li>
+
+            <!-- 3. All Products -->
+            <li class="v-mobile-nav-item">
+              <a href="/collections/all" class="v-mobile-nav-link{% if request.path == '/collections/all' %} is-active{% endif %}">
+                All Products
+              </a>
+            </li>
+
+            <!-- 4. Contact -->
+            <li class="v-mobile-nav-item">
+              <a href="/pages/contact" class="v-mobile-nav-link{% if request.path == '/pages/contact' %} is-active{% endif %}">
+                Contact
+              </a>
+            </li>
+          </ul>
+
+          <div class="v-mobile-divider"></div>
+
+          <!-- Account Link in Mobile Drawer -->
+          <ul class="v-mobile-nav-list v-mobile-account-list">
+            <li class="v-mobile-nav-item">
+              <a
+                href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+                class="v-mobile-nav-link v-mobile-account-link"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>
+                  {%- if customer -%}
+                    {{ 'customer.account.title' | t }}
+                  {%- else -%}
+                    {{ 'layout.customer.log_in' | t }} / Register
+                  {%- endif -%}
+                </span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Panel 2: Categories Submenu with Back Button -->
+      <div class="v-mobile-panel v-mobile-panel--submenu" id="v-mobile-panel-categories">
+        <!-- Dedicated Back Button -->
+        <div class="v-mobile-submenu-top">
+          <button type="button" class="v-mobile-back-btn js-v-close-submenu" aria-label="Back to main menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Back to Menu</span>
+          </button>
+          <span class="v-mobile-submenu-title">Categories</span>
+        </div>
+
+        <ul class="v-mobile-nav-list">
+          <li class="v-mobile-nav-item">
+            <a href="/collections/electronics" class="v-mobile-nav-link{% if request.path contains 'electronics' %} is-active{% endif %}">
+              <span>Electronics</span>
+              <svg class="v-mobile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+          <li class="v-mobile-nav-item">
+            <a href="/collections/accessory" class="v-mobile-nav-link{% if request.path contains 'accessory' %} is-active{% endif %}">
+              <span>Accessories</span>
+              <svg class="v-mobile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+          <li class="v-mobile-nav-item">
+            <a href="/collections/fashion-clothes" class="v-mobile-nav-link{% if request.path contains 'fashion-clothes' %} is-active{% endif %}">
+              <span>Fashion &amp; Clothes</span>
+              <svg class="v-mobile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+          <li class="v-mobile-nav-item">
+            <a href="/collections/all" class="v-mobile-nav-link v-mobile-nav-link--highlight{% if request.path == '/collections/all' %} is-active{% endif %}">
+              <span>Browse All Products</span>
+              <svg class="v-mobile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    function initVendactaNavbar() {
+      // 1. Desktop Categories Dropdown
+      var categoriesItem = document.getElementById('v-categories-item');
+      var categoriesBtn = document.querySelector('.js-v-categories-toggle');
+
+      if (categoriesItem && categoriesBtn) {
+        categoriesBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var isOpen = categoriesItem.classList.toggle('is-open');
+          categoriesBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function (e) {
+        if (categoriesItem && !categoriesItem.contains(e.target)) {
+          categoriesItem.classList.remove('is-open');
+          if (categoriesBtn) {
+            categoriesBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+
+      // 2. Mobile Slide-out Menu
+      var mobileDrawer = document.getElementById('v-mobile-drawer');
+      var openMobileBtns = document.querySelectorAll('.js-v-mobile-toggle');
+      var closeMobileBtns = document.querySelectorAll('.js-v-mobile-close');
+      var openSubmenuBtns = document.querySelectorAll('.js-v-open-submenu');
+      var closeSubmenuBtns = document.querySelectorAll('.js-v-close-submenu');
+
+      function openMobileMenu() {
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.add('is-open');
+        mobileDrawer.classList.remove('show-submenu');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileMenu() {
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.remove('is-open');
+        mobileDrawer.classList.remove('show-submenu');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      openMobileBtns.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openMobileMenu();
+        });
+      });
+
+      closeMobileBtns.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeMobileMenu();
+        });
+      });
+
+      // Categories Submenu Navigation
+      openSubmenuBtns.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (mobileDrawer) {
+            mobileDrawer.classList.add('show-submenu');
+          }
+        });
+      });
+
+      closeSubmenuBtns.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (mobileDrawer) {
+            mobileDrawer.classList.remove('show-submenu');
+          }
+        });
+      });
+
+      // Close dropdown or mobile drawer on Escape key
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.keyCode === 27) {
+          if (categoriesItem && categoriesItem.classList.contains('is-open')) {
+            categoriesItem.classList.remove('is-open');
+            if (categoriesBtn) {
+              categoriesBtn.setAttribute('aria-expanded', 'false');
+              categoriesBtn.focus();
+            }
+          }
+          closeMobileMenu();
+        }
+      });
+
+      // Close mobile menu when clicking internal navigation links
+      if (mobileDrawer) {
+        var navLinks = mobileDrawer.querySelectorAll('a.v-mobile-nav-link');
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            closeMobileMenu();
+          });
+        });
+      }
+
+      // 3. Scroll Shadow for Sticky Navbar
+      var headerWrapper = document.getElementById('v-header-wrapper');
+      function onScrollShadow() {
+        if (!headerWrapper) return;
+        var y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (y > 8) {
+          headerWrapper.classList.add('is-scrolled');
+        } else {
+          headerWrapper.classList.remove('is-scrolled');
+        }
+      }
+      window.addEventListener('scroll', onScrollShadow, { passive: true });
+      onScrollShadow();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initVendactaNavbar);
+    } else {
+      initVendactaNavbar();
+    }
+    document.addEventListener('shopify:section:load', initVendactaNavbar);
+  })();
+</script>
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "class": "header-section stacked-on-top-of-content",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__1.content"
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu_link_list",
+      "label": "t:sections.header.settings.main_menu_link_list.label",
+      "default": "main-menu"
+    },
+    {
+      "type": "select",
+      "id": "navigation_type",
+      "label": "t:sections.header.settings.navigation_type.label",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.header.settings.navigation_type.options__1.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.header.settings.navigation_type.options__2.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.header.settings.navigation_type.options__3.label"
+        },
+        {
+          "value": "center-logo",
+          "label": "t:sections.header.settings.navigation_type.options__4.label"
+        },
+        {
+          "value": "hidden",
+          "label": "t:sections.header.settings.navigation_type.options__5.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__2.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_link",
+      "label": "t:sections.header.settings.logo_link.label",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "default_logo",
+      "label": "t:sections.header.settings.default_logo.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "inverted_logo",
+      "label": "t:sections.header.settings.inverted_logo.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_logo",
+      "label": "t:sections.header.settings.mobile_logo.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__3.content",
+      "info": "t:sections.header.settings.header__3.info"
+    },
+    {
+      "type": "text",
+      "id": "default_logo_svg",
+      "label": "t:sections.header.settings.default_logo_svg.label",
+      "placeholder": "logo.svg"
+    },
+    {
+      "type": "text",
+      "id": "inverted_logo_svg",
+      "label": "t:sections.header.settings.inverted_logo_svg.label",
+      "placeholder": "logo-inverted.svg"
+    },
+    {
+      "type": "text",
+      "id": "mobile_logo_svg",
+      "label": "t:sections.header.settings.mobile_logo_svg.label",
+      "placeholder": "logo-mobile.svg"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__4.content",
+      "info": "t:sections.header.settings.header__4.info"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "t:sections.header.settings.logo_width.label",
+      "min": 30,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "logo_mobile_width",
+      "label": "t:sections.header.settings.logo_mobile_width.label",
+      "min": 30,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega",
+      "name": "t:sections.header.blocks.mega.name",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega.settings.header__1.content"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.header.blocks.mega.settings.paragraph__1.content"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.header.blocks.mega.settings.paragraph__2.content"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.header.blocks.mega.settings.title.label",
+          "info": "t:sections.header.blocks.mega.settings.title.info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega.settings.header__2.content"
+        },
+        {
+          "type": "text",
+          "id": "dbtfy_mega_menu_nav_link",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_nav_link.label",
+          "default": "Mega menu"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_nav_link_url",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_nav_link_url.label"
+        },
+        {
+          "type": "range",
+          "id": "dbtfy_mega_menu_position",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_position.label",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "info": "t:sections.header.blocks.mega.settings.mega_menu_position.info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega.settings.header__3.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "dbtfy_mega_menu_header",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_header.label",
+          "default": true
+        },
+        {
+          "type": "link_list",
+          "id": "dbtfy_mega_menu_multi",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega.settings.header__4.content"
+        },
+        {
+          "type": "text",
+          "id": "dbtfy_mega_menu_carousel_title",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_carousel_title.label",
+          "default": "Specials"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_carousel_title_link",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_carousel_title_link.label"
+        },
+        {
+          "id": "dbtfy_mega_menu_collection",
+          "type": "collection",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_collection.label"
+        },
+        {
+          "type": "select",
+          "id": "dbtfy_mega_menu_product_slider_count",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_product_slider_count.label",
+          "default": "2",
+          "options": [
+            {
+              "value": "1",
+              "label": "t:sections.header.blocks.mega.settings.mega_menu_product_slider_count.options__1.label"
+            },
+            {
+              "value": "2",
+              "label": "t:sections.header.blocks.mega.settings.mega_menu_product_slider_count.options__2.label"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "dbtfy_mega_menu_product_slider_total_count",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_product_slider_total_count.label",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "checkbox",
+          "id": "dbtfy_mega_menu_product_slider_arrows",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_product_slider_arrows.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "dbtfy_mega_menu_product_slider_dots",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_product_slider_dots.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "dbtfy_mega_menu_product_slider_autoplay",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_product_slider_autoplay.label",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "dbtfy_mega_menu_product_slider_autoplayspeed",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_product_slider_autoplayspeed.label",
+          "min": 3,
+          "max": 10,
+          "step": 1,
+          "unit": "s",
+          "default": 5
+        },
+        {
+          "type": "header",
+          "content": "t:sections.header.blocks.mega.settings.header__5.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "dbtfy_mega_menu_multi_image_slider_arrows",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_slider_arrows.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "dbtfy_mega_menu_multi_image_slider_dots",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_slider_dots.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "dbtfy_mega_menu_multi_image_slider_autoplay",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_slider_autoplay.label",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "dbtfy_mega_menu_multi_image_slider_autoplayspeed",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_slider_autoplayspeed.label",
+          "min": 3,
+          "max": 10,
+          "step": 1,
+          "unit": "s",
+          "default": 5
+        },
+        {
+          "type": "image_picker",
+          "id": "dbtfy_mega_menu_multi_image_1",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_1.label"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_multi_image_link_1",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_link_1.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "dbtfy_mega_menu_multi_image_2",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_2.label"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_multi_image_link_2",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_link_2.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "dbtfy_mega_menu_multi_image_3",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_3.label"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_multi_image_link_3",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_link_3.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "dbtfy_mega_menu_multi_image_4",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_4.label"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_multi_image_link_4",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_link_4.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "dbtfy_mega_menu_multi_image_5",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_5.label"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_multi_image_link_5",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_link_5.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "dbtfy_mega_menu_multi_image_6",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_6.label"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_multi_image_link_6",
+          "label": "t:sections.header.blocks.mega.settings.mega_menu_multi_image_link_6.label"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "t:sections.header.blocks.product.name",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.header.blocks.product.settings.title.label",
+          "info": "t:sections.header.blocks.product.settings.title.info"
+        },
+        {
+          "type": "text",
+          "id": "dbtfy_mega_menu_nav_link",
+          "label": "t:sections.header.blocks.product.settings.dbtfy_mega_menu_nav_link.label",
+          "default": "Mega menu"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_nav_link_url",
+          "label": "t:sections.header.blocks.product.settings.dbtfy_mega_menu_nav_link_url.label"
+        },
+        {
+          "type": "range",
+          "id": "dbtfy_mega_menu_position",
+          "label": "t:sections.header.blocks.product.settings.dbtfy_mega_menu_position.label",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "info": "t:sections.header.blocks.product.settings.dbtfy_mega_menu_position.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "dbtfy_mega_menu_header",
+          "label": "t:sections.header.blocks.product.settings.dbtfy_mega_menu_header.label",
+          "default": true
+        },
+        {
+          "type": "collection",
+          "id": "dbtfy_mega_menu_product",
+          "label": "t:sections.header.blocks.product.settings.dbtfy_mega_menu_product.label"
+        },
+        {
+          "type": "select",
+          "id": "dbtfy_mega_menu_product_grid",
+          "label": "t:sections.header.blocks.product.settings.dbtfy_mega_menu_product_grid.label",
+          "default": "5",
+          "options": [
+            {
+              "value": "4",
+              "label": "t:sections.header.blocks.product.settings.dbtfy_mega_menu_product_grid.options__1.label"
+            },
+            {
+              "value": "5",
+              "label": "t:sections.header.blocks.product.settings.dbtfy_mega_menu_product_grid.options__2.label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "name": "t:sections.header.blocks.collection.name",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.header.blocks.collection.settings.title.label",
+          "info": "t:sections.header.blocks.collection.settings.title.info"
+        },
+        {
+          "type": "text",
+          "id": "dbtfy_mega_menu_nav_link",
+          "label": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_nav_link.label",
+          "default": "Mega menu"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_nav_link_url",
+          "label": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_nav_link_url.label"
+        },
+        {
+          "type": "range",
+          "id": "dbtfy_mega_menu_position",
+          "label": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_position.label",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "info": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_position.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "dbtfy_mega_menu_header",
+          "label": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_header.label",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "dbtfy_mega_menu_title",
+          "label": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_title.label",
+          "default": "Collections"
+        },
+        {
+          "type": "collection",
+          "id": "dbtfy_mega_menu_collection_1",
+          "label": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_collection_1.label"
+        },
+        {
+          "type": "collection",
+          "id": "dbtfy_mega_menu_collection_2",
+          "label": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_collection_2.label"
+        },
+        {
+          "type": "collection",
+          "id": "dbtfy_mega_menu_collection_3",
+          "label": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_collection_3.label"
+        },
+        {
+          "type": "collection",
+          "id": "dbtfy_mega_menu_collection_4",
+          "label": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_collection_4.label"
+        },
+        {
+          "type": "collection",
+          "id": "dbtfy_mega_menu_collection_5",
+          "label": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_collection_5.label"
+        },
+        {
+          "type": "collection",
+          "id": "dbtfy_mega_menu_collection_6",
+          "label": "t:sections.header.blocks.collection.settings.dbtfy_mega_menu_collection_6.label"
+        }
+      ]
+    },
+    {
+      "type": "blog",
+      "name": "t:sections.header.blocks.blog.name",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.header.blocks.blog.settings.title.label",
+          "info": "t:sections.header.blocks.blog.settings.title.info"
+        },
+        {
+          "type": "text",
+          "id": "dbtfy_mega_menu_nav_link",
+          "label": "t:sections.header.blocks.blog.settings.dbtfy_mega_menu_nav_link.label",
+          "default": "Mega menu"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_nav_link_url",
+          "label": "t:sections.header.blocks.blog.settings.dbtfy_mega_menu_nav_link_url.label"
+        },
+        {
+          "type": "range",
+          "id": "dbtfy_mega_menu_position",
+          "label": "t:sections.header.blocks.blog.settings.dbtfy_mega_menu_position.label",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "info": "t:sections.header.blocks.blog.settings.dbtfy_mega_menu_position.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "dbtfy_mega_menu_header",
+          "label": "t:sections.header.blocks.blog.settings.dbtfy_mega_menu_header.label",
+          "default": true
+        },
+        {
+          "type": "blog",
+          "id": "dbtfy_mega_menu_blog",
+          "label": "t:sections.header.blocks.blog.settings.dbtfy_mega_menu_blog.label"
+        }
+      ]
+    },
+    {
+      "type": "html",
+      "name": "t:sections.header.blocks.html.name",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.header.blocks.html.settings.title.label",
+          "info": "t:sections.header.blocks.html.settings.title.info"
+        },
+        {
+          "type": "text",
+          "id": "dbtfy_mega_menu_nav_link",
+          "label": "t:sections.header.blocks.html.settings.dbtfy_mega_menu_nav_link.label",
+          "default": "Mega menu"
+        },
+        {
+          "type": "url",
+          "id": "dbtfy_mega_menu_nav_link_url",
+          "label": "t:sections.header.blocks.html.settings.dbtfy_mega_menu_nav_link_url.label"
+        },
+        {
+          "type": "range",
+          "id": "dbtfy_mega_menu_position",
+          "label": "t:sections.header.blocks.html.settings.dbtfy_mega_menu_position.label",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "info": "t:sections.header.blocks.html.settings.dbtfy_mega_menu_position.info"
+        },
+        {
+          "type": "html",
+          "id": "dbtfy_mega_menu_html",
+          "label": "t:sections.header.blocks.html.settings.dbtfy_mega_menu_html.label"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

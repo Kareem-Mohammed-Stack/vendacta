@@ -1,0 +1,197 @@
+<style>
+  .v-category-products-section {
+    padding: 4rem 0;
+    background: #f6fbf6;
+  }
+  .v-category-products-wrapper {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  .v-cat-prod-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .v-cat-prod-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #072f23;
+    letter-spacing: -0.02em;
+    margin: 0;
+    text-align: center;
+  }
+  .v-cat-prod-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  .v-cat-prod-view-all {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #136b4f;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    transition: color 0.3s ease;
+  }
+  .v-cat-prod-view-all:hover {
+    color: #072f23;
+  }
+  .v-cat-prod-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+  .v-cat-prod-grid.columns-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .v-cat-prod-grid.columns-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .v-cat-prod-grid.columns-5 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .v-cat-prod-grid.columns-6 {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .v-cat-prod-grid .grid__item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: 100% !important;
+    width: 100% !important;
+    margin-bottom: 0 !important;
+  }
+  
+  @media screen and (max-width: 1023px) {
+    .v-category-products-section {
+      padding: 2rem 0;
+      overflow: visible;
+    }
+    .v-category-products-wrapper {
+      padding: 0 0.75rem;
+    }
+    .v-cat-prod-header {
+      padding: 0;
+      margin-bottom: 1rem;
+    }
+    .v-cat-prod-title {
+      font-size: 1.45rem;
+    }
+    .v-cat-prod-grid,
+    .v-cat-prod-grid.columns-3,
+    .v-cat-prod-grid.columns-4,
+    .v-cat-prod-grid.columns-5,
+    .v-cat-prod-grid.columns-6 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.5rem !important;
+      overflow: visible !important;
+      padding: 0 !important;
+    }
+    .v-cat-prod-grid .grid__item {
+      flex: none !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+    }
+  }
+</style>
+
+<div class="v-category-products-section">
+  <div class="v-category-products-wrapper">
+    <div class="v-cat-prod-header">
+      <h2 class="v-cat-prod-title">{{ section.settings.title }}</h2>
+    </div>
+    
+    <div class="v-cat-prod-grid columns-{{ section.settings.desktop_columns }}">
+      {%- assign collection = collections[section.settings.collection] -%}
+      {%- assign limit = section.settings.limit -%}
+      
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: limit offset: section.settings.offset -%}
+          {%- render 'product-grid-item', product: product, grid_item_width: '' -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          {%- render 'product-grid-item', emptyState: true, grid_item_width: '' -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    {%- if section.settings.collection != blank -%}
+      <div class="v-cat-prod-footer">
+        <a href="{{ collections[section.settings.collection].url }}" class="v-cat-prod-view-all">
+          View All <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Category Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Featured Category"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products limit",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "offset",
+      "label": "Products Offset",
+      "info": "Useful for skipping products if you're showing the same collection twice",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Desktop Columns",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" },
+        { "value": "6", "label": "6" }
+      ],
+      "default": "4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Products"
+    }
+  ]
+}
+{% endschema %}
